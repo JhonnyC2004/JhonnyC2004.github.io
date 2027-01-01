@@ -1,18 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { createContactDeliveryScene } from '../three/ContactDeliveryScene';
 import { createHeroWorkstationScene, type SceneController } from '../three/HeroWorkstationScene';
 import { createHologramScene } from '../three/HologramScene';
+import { createUnifiedIntroScene } from '../three/UnifiedIntroScene';
 
 interface ThreeStageProps {
-  variant: 'hero' | 'hologram' | 'contact';
+  variant: 'intro' | 'hero' | 'hologram' | 'contact';
   scrollProgressRef?: React.RefObject<number>;
+  audioPlaying?: boolean;
+  onInteractiveClick?: (target: string) => void;
   className?: string;
 }
 
-export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStageProps) {
+export function ThreeStage({
+  variant,
+  scrollProgressRef,
+  audioPlaying = false,
+  onInteractiveClick,
+  className,
+}: ThreeStageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const controllerRef = useRef<SceneController | null>(null);
+  const onClickRef = useRef(onInteractiveClick);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
+
+  onClickRef.current = onInteractiveClick;
+
+  useEffect(() => {
+    controllerRef.current?.setAudioPlaying?.(audioPlaying);
+  }, [audioPlaying]);
 
   useEffect(() => {
     const container = hostRef.current;
@@ -33,20 +52,32 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    // Soft studio PBR environment for crisp ceramic, metal, and glass highlights
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
+    const envMap = envTarget.texture;
+    roomEnv.dispose();
+    pmrem.dispose();
 
     container.appendChild(renderer.domElement);
 
     let controller: SceneController;
-    if (variant === 'hero') {
-      controller = createHeroWorkstationScene(renderer);
+    if (variant === 'intro') {
+      controller = createUnifiedIntroScene(renderer, envMap);
+    } else if (variant === 'hero') {
+      controller = createHeroWorkstationScene(renderer, envMap);
     } else if (variant === 'hologram') {
-      controller = createHologramScene(renderer);
+      controller = createHologramScene(renderer, envMap);
     } else {
-      controller = createContactDeliveryScene(renderer);
+      controller = createContactDeliveryScene(renderer, envMap);
     }
+    controllerRef.current = controller;
+    controller.setAudioPlaying?.(audioPlaying);
 
     const handleResize = () => {
       const width = container.clientWidth || 1;
@@ -64,8 +95,29 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     const onPointerMove = (event: PointerEvent) => {
       pointerX = (event.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
       pointerY = (event.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+
+      if (controller.onPointerHover) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        const ndcX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+        const ndcY = -(((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1);
+        const hit = controller.onPointerHover(ndcX, ndcY);
+        setIsHoveringInteractive((prev) => (prev === hit ? prev : hit));
+      }
     };
+
+    const onCanvasClick = (event: MouseEvent) => {
+      if (!controller.onPointerClick) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ndcX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+      const ndcY = -(((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1);
+      const hitTarget = controller.onPointerClick(ndcX, ndcY);
+      if (hitTarget) {
+        onClickRef.current?.(hitTarget);
+      }
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    renderer.domElement.addEventListener('click', onCanvasClick);
 
     let isVisible = true;
     const intersectionObserver = new IntersectionObserver(
@@ -91,18 +143,27 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     return () => {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('pointermove', onPointerMove);
+      renderer.domElement.removeEventListener('click', onCanvasClick);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      controllerRef.current = null;
       controller.dispose();
+      envTarget.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant, scrollProgressRef]);
 
   return (
-    <div ref={hostRef} className={`three-stage-canvas-host ${className ?? ''}`} aria-hidden="true">
+    <div
+      ref={hostRef}
+      className={`three-stage-canvas-host ${className ?? ''}`}
+      data-interactive-3d={isHoveringInteractive ? 'true' : undefined}
+      style={{ cursor: isHoveringInteractive ? 'pointer' : undefined }}
+    >
       {webglFailed && (
         <div
           style={{

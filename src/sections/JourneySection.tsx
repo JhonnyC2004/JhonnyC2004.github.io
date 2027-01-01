@@ -1,16 +1,72 @@
-import { CheckCircle2, GraduationCap } from 'lucide-react';
-import { EDUCATION, EXPERIENCES, UI_COPY } from '../data/portfolio';
-import type { Locale } from '../types/portfolio';
+import {
+  Award,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Globe,
+  GraduationCap,
+  Landmark,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { SectionNotch } from '../components/SectionNotch';
+import { CERTIFICATES, EDUCATION, EXPERIENCES, UI_COPY } from '../data/portfolio';
+import type { CertificateCategory, Locale } from '../types/portfolio';
 
 interface JourneySectionProps {
   locale: Locale;
 }
 
+type CertFilter = 'all' | 'bootcamps' | CertificateCategory;
+
+function UniversidadGuayaquilCrest() {
+  return (
+    <div className="edu-logo-badge" title="Universidad de Guayaquil">
+      <img
+        src="./images/ug-logo.png"
+        alt="Universidad de Guayaquil"
+        className="edu-logo-img"
+      />
+    </div>
+  );
+}
+
 export function JourneySection({ locale }: JourneySectionProps) {
   const copy = UI_COPY[locale].journey;
+  const [certFilter, setCertFilter] = useState<CertFilter>('all');
+  const [showAll, setShowAll] = useState(false);
+
+  const counts = useMemo(
+    () => ({
+      all: CERTIFICATES.length,
+      bootcamps: CERTIFICATES.filter((c) => c.isBootcamp).length,
+      ai: CERTIFICATES.filter((c) => c.category === 'ai').length,
+      cloud: CERTIFICATES.filter((c) => c.category === 'cloud').length,
+      dev: CERTIFICATES.filter((c) => c.category === 'dev').length,
+    }),
+    [],
+  );
+
+  const filteredCerts = useMemo(() => {
+    if (certFilter === 'all') return CERTIFICATES;
+    if (certFilter === 'bootcamps') return CERTIFICATES.filter((c) => c.isBootcamp);
+    return CERTIFICATES.filter((c) => c.category === certFilter);
+  }, [certFilter]);
+
+  const visibleCerts =
+    certFilter === 'all' && !showAll ? filteredCerts.slice(0, 8) : filteredCerts;
+
+  const filterButtons: Array<{ key: CertFilter; label: string; count: number }> = [
+    { key: 'all', label: copy.filterAll, count: counts.all },
+    { key: 'bootcamps', label: copy.filterBootcamps, count: counts.bootcamps },
+    { key: 'ai', label: copy.filterAi, count: counts.ai },
+    { key: 'cloud', label: copy.filterCloud, count: counts.cloud },
+    { key: 'dev', label: copy.filterDev, count: counts.dev },
+  ];
 
   return (
     <section id="journey" className="journey-section">
+      <SectionNotch fill="#FAF5EB" position="top" />
       <div className="container">
         <h2 className="section-heading">{copy.title}</h2>
         <p className="journey-bio">{copy.bio}</p>
@@ -43,31 +99,147 @@ export function JourneySection({ locale }: JourneySectionProps) {
         </div>
 
         <div id="education" style={{ scrollMarginTop: '110px' }}>
-          <h3 className="subsection-title">{copy.educationTitle}</h3>
-          <div style={{ display: 'grid', gap: 20 }}>
+          <div className="certs-header" style={{ marginBottom: 22 }}>
+            <h3 className="subsection-title" style={{ marginBottom: 0 }}>
+              {copy.educationTitle}
+            </h3>
+            <span className="date-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Globe size={13} />
+              <span>{copy.languagesBadge}</span>
+            </span>
+          </div>
+          <div style={{ display: 'grid', gap: 20, marginBottom: 56 }}>
             {EDUCATION.map((edu) => (
-              <article key={edu.id} className="timeline-card reveal-item">
-                <div className="timeline-card-top">
-                  <div className="timeline-org-wrap">
-                    <h4 className="timeline-org">{edu.degree[locale]}</h4>
+              <article key={edu.id} className="timeline-card edu-card reveal-item">
+                <div className="edu-card-layout">
+                  {edu.logo === 'ug' ? (
+                    <UniversidadGuayaquilCrest />
+                  ) : (
+                    <div className="edu-logo-badge edu-logo-badge--school" aria-hidden="true">
+                      <Landmark size={34} color="#0D339E" />
+                    </div>
+                  )}
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div className="timeline-card-top">
+                      <div className="timeline-org-wrap">
+                        <h4 className="timeline-org">{edu.degree[locale]}</h4>
+                      </div>
+                      <span className="date-pill">{edu.period[locale]}</span>
+                    </div>
+
+                    <div className="timeline-meta" style={{ marginBottom: edu.highlight ? 10 : 16 }}>
+                      <span className="timeline-role">{edu.institution}</span>
+                      <span className="timeline-location">· {edu.location}</span>
+                    </div>
+
+                    {edu.highlight && (
+                      <p
+                        style={{
+                          margin: '0 0 16px',
+                          fontSize: '14.5px',
+                          lineHeight: 1.5,
+                          color: 'var(--ink-muted)',
+                        }}
+                      >
+                        {edu.highlight[locale]}
+                      </p>
+                    )}
+
+                    <span className="education-status-badge">
+                      {edu.completed ? <CheckCircle2 size={14} /> : <GraduationCap size={14} />}
+                      <span>{edu.status[locale]}</span>
+                    </span>
                   </div>
-                  <span className="date-pill">{edu.period[locale]}</span>
                 </div>
-
-                <div className="timeline-meta" style={{ marginBottom: 16 }}>
-                  <span className="timeline-role">{edu.institution}</span>
-                  <span className="timeline-location">· {edu.location}</span>
-                </div>
-
-                <span className="education-status-badge">
-                  {edu.completed ? <CheckCircle2 size={14} /> : <GraduationCap size={14} />}
-                  <span>{edu.status[locale]}</span>
-                </span>
               </article>
             ))}
           </div>
+
+          {/* Certificates & Bootcamps Showcase */}
+          <div className="certs-block reveal-item">
+            <div className="certs-header">
+              <div>
+                <h3 className="subsection-title" style={{ marginBottom: 6 }}>
+                  {copy.certificatesTitle}
+                </h3>
+                <p className="certs-subtitle">{copy.certificatesSubtitle}</p>
+              </div>
+              <span className="certs-count-pill">
+                <Award size={15} />
+                <span>{CERTIFICATES.length}</span>
+              </span>
+            </div>
+
+            <div className="cert-filters" role="tablist" aria-label={copy.certificatesTitle}>
+              {filterButtons.map((btn) => (
+                <button
+                  key={btn.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={certFilter === btn.key}
+                  className={`cert-filter-btn ${certFilter === btn.key ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setCertFilter(btn.key);
+                    if (btn.key !== 'all') setShowAll(false);
+                  }}
+                >
+                  <span>{btn.label}</span>
+                  <span className="cert-filter-count">{btn.count}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="certs-grid">
+              {visibleCerts.map((cert) => (
+                <article key={cert.id} className="cert-card">
+                  <div className="cert-card-top">
+                    <span className={`cert-tag cert-tag--${cert.category}`}>
+                      {cert.isBootcamp ? 'BOOTCAMP' : cert.category.toUpperCase()}
+                    </span>
+                    <span className="cert-date">{cert.date[locale]}</span>
+                  </div>
+
+                  <h4 className="cert-title">{cert.title[locale]}</h4>
+
+                  <div className="cert-card-bottom">
+                    <span className="cert-issuer">{cert.issuer}</span>
+                    {cert.pdfUrl ? (
+                      <a
+                        href={cert.pdfUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="cert-pdf-link"
+                      >
+                        <span>{copy.viewPdf}</span>
+                        <ExternalLink size={13} />
+                      </a>
+                    ) : (
+                      <span className="cert-verified-pill">
+                        <CheckCircle2 size={13} />
+                        <span>{copy.verifiedBadge}</span>
+                      </span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {certFilter === 'all' && CERTIFICATES.length > 8 && (
+              <div style={{ marginTop: 24, textAlign: 'center' }}>
+                <button
+                  type="button"
+                  className="pill-btn pill-btn--outline"
+                  onClick={() => setShowAll((prev) => !prev)}
+                >
+                  <span>{showAll ? copy.showLessCerts : copy.showAllCerts}</span>
+                  {showAll ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
+      <SectionNotch fill="#FAF5EB" position="bottom" />
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, Menu, X } from 'lucide-react';
+import { ArrowLeft, Download, Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PROFILE, UI_COPY } from '../data/portfolio';
 import type { Locale } from '../types/portfolio';
@@ -8,6 +8,8 @@ export type NavSectionId = 'about' | 'skills' | 'journey' | 'education' | 'proje
 interface HeaderProps {
   locale: Locale;
   onToggleLocale: () => void;
+  audioPlaying: boolean;
+  onToggleAudio: () => void;
   activeSection: NavSectionId | null;
   onNavigateSection: (sectionId: NavSectionId) => void;
   onScrollTop: () => void;
@@ -20,6 +22,8 @@ const NAV_ORDER: NavSectionId[] = ['about', 'skills', 'journey', 'education', 'p
 export function Header({
   locale,
   onToggleLocale,
+  audioPlaying,
+  onToggleAudio,
   activeSection,
   onNavigateSection,
   onScrollTop,
@@ -125,7 +129,7 @@ export function Header({
 
           <div className="header-actions">
             <a
-              href={PROFILE.cvUrl}
+              href={PROFILE.cvUrls[locale]}
               target="_blank"
               rel="noreferrer"
               className="pill-btn pill-btn--orange pill-btn--compact"
@@ -141,6 +145,17 @@ export function Header({
               aria-label={locale === 'es' ? 'Switch to English' : 'Cambiar a Español'}
             >
               {locale === 'es' ? 'EN' : 'ES'}
+            </button>
+
+            <button
+              type="button"
+              className={`audio-toggle-btn ${audioPlaying ? 'is-playing' : ''}`}
+              onClick={onToggleAudio}
+              aria-label={audioPlaying ? copy.muteMusic : copy.enableMusic}
+              aria-pressed={audioPlaying}
+              title={audioPlaying ? copy.muteMusic : copy.enableMusic}
+            >
+              {audioPlaying ? <Volume2 size={18} /> : <VolumeX size={18} />}
             </button>
 
             {!onBackHome && (
@@ -206,7 +221,7 @@ export function Header({
                 {locale === 'es' ? 'ENGLISH (EN)' : 'ESPAÑOL (ES)'}
               </button>
               <a
-                href={PROFILE.cvUrl}
+                href={PROFILE.cvUrls[locale]}
                 target="_blank"
                 rel="noreferrer"
                 className="pill-btn pill-btn--orange"

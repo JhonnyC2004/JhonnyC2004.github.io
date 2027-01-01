@@ -1,90 +1,108 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { buildAvatar } from './avatarBuilder';
 
 export interface SceneController {
   render: (elapsed: number, pointerX: number, pointerY: number, scrollProgress: number) => void;
   resize: (width: number, height: number) => void;
   dispose: () => void;
+  setAudioPlaying?: (playing: boolean) => void;
+  onPointerHover?: (ndcX: number, ndcY: number) => boolean;
+  onPointerClick?: (ndcX: number, ndcY: number) => string | null;
 }
 
-function createCodeTexture(variant: 'editor' | 'tree'): THREE.CanvasTexture {
+function createCodeDisplayTexture(variant: 'primary' | 'secondary'): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 320;
+  canvas.width = 640;
+  canvas.height = 400;
   const ctx = canvas.getContext('2d');
-  if (ctx) {
-    ctx.fillStyle = '#1e2433';
-    ctx.fillRect(0, 0, 512, 320);
 
-    // Top bar
-    ctx.fillStyle = '#161b26';
-    ctx.fillRect(0, 0, 512, 28);
-    ['#ff5f56', '#ffbd2e', '#27c93f'].forEach((c, idx) => {
+  if (ctx) {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, 640, 400);
+
+    // Editor header bar
+    ctx.fillStyle = '#162038';
+    ctx.fillRect(0, 0, 640, 34);
+    ['#ef4444', '#f59e0b', '#22c55e'].forEach((c, idx) => {
       ctx.fillStyle = c;
       ctx.beginPath();
-      ctx.arc(18 + idx * 16, 14, 4.5, 0, Math.PI * 2);
+      ctx.arc(20 + idx * 17, 17, 5, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    if (variant === 'editor') {
-      const palette = ['#ff8000', '#38bdf8', '#a78bfa', '#34d399', '#facc15', '#cbd5e1'];
+    if (variant === 'primary') {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('portfolio.architecture.ts', 86, 21);
+
+      const palette = ['#38bdf8', '#ff8000', '#a78bfa', '#34d399', '#e2e8f0', '#fbbf24'];
       for (let row = 0; row < 15; row++) {
-        const y = 44 + row * 17;
-        const indent = ((row % 4) === 0 ? 0 : (row % 3) * 18) + 28;
-        let x = indent;
-        const segs = 2 + (row % 4);
-        for (let s = 0; s < segs; s++) {
-          const w = 36 + ((row * 17 + s * 29) % 72);
-          ctx.fillStyle = palette[(row + s) % palette.length];
+        const y = 54 + row * 22;
+        let x = 28 + (row % 3 === 0 ? 0 : (row % 3) * 20);
+        const tokens = 2 + (row % 4);
+        for (let t = 0; t < tokens; t++) {
+          const w = 44 + ((row * 29 + t * 41) % 92);
+          ctx.fillStyle = palette[(row + t) % palette.length];
           ctx.beginPath();
-          ctx.roundRect(x, y, Math.min(w, 480 - x), 7, 3);
+          ctx.roundRect(x, y, Math.min(w, 600 - x), 8, 4);
           ctx.fill();
-          x += w + 10;
-          if (x > 460) break;
+          x += w + 12;
+          if (x > 580) break;
         }
       }
     } else {
-      // Sidebar file tree + preview panel
-      ctx.fillStyle = '#171c28';
-      ctx.fillRect(0, 28, 152, 292);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('system.status', 86, 21);
+
+      // Left file tree
+      ctx.fillStyle = '#131c31';
+      ctx.fillRect(0, 34, 178, 366);
       for (let i = 0; i < 11; i++) {
-        const y = 48 + i * 21;
-        ctx.fillStyle = i === 2 || i === 6 ? '#ff8000' : '#64748b';
+        ctx.fillStyle = i === 1 || i === 5 ? '#ff8000' : '#475569';
         ctx.beginPath();
-        ctx.roundRect(18 + (i % 3 === 0 ? 0 : 14), y, 70 + ((i * 23) % 45), 7, 3);
+        ctx.roundRect(22 + (i % 3 === 0 ? 0 : 14), 56 + i * 28, 72 + ((i * 23) % 56), 8, 4);
         ctx.fill();
       }
-      // Architecture diagram card on right half
-      ctx.fillStyle = '#262f42';
+
+      // Architecture boundary cards
+      ctx.fillStyle = '#16223d';
       ctx.beginPath();
-      ctx.roundRect(178, 52, 306, 112, 12);
+      ctx.roundRect(204, 56, 408, 152, 14);
       ctx.fill();
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.roundRect(198, 76, 82, 26, 6);
-      ctx.fill();
+      [
+        { label: 'UI', x: 226, color: '#38bdf8' },
+        { label: 'API', x: 354, color: '#ff8000' },
+        { label: 'DB', x: 482, color: '#34d399' },
+      ].forEach((node) => {
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = node.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(node.x, 96, 102, 72, 10);
+        ctx.fill();
+        ctx.stroke();
 
-      ctx.fillStyle = '#ff8000';
-      ctx.beginPath();
-      ctx.roundRect(298, 76, 82, 26, 6);
-      ctx.fill();
+        ctx.fillStyle = node.color;
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText(node.label, node.x + 36, 138);
+      });
 
-      ctx.fillStyle = '#34d399';
+      // Terminal pass checks
+      ctx.fillStyle = '#16223d';
       ctx.beginPath();
-      ctx.roundRect(396, 76, 68, 26, 6);
+      ctx.roundRect(204, 228, 408, 144, 14);
       ctx.fill();
-
-      ctx.fillStyle = '#19202e';
-      ctx.beginPath();
-      ctx.roundRect(178, 184, 306, 108, 12);
-      ctx.fill();
-      for (let j = 0; j < 4; j++) {
-        ctx.fillStyle = j === 0 ? '#34d399' : '#94a3b8';
-        ctx.fillRect(198, 206 + j * 18, 160 + (j % 2) * 70, 6);
-      }
+      ['✓ build · 0 errors', '✓ tests · passed', '● aws ecs · healthy'].forEach((line, idx) => {
+        ctx.fillStyle = idx === 2 ? '#ff8000' : '#34d399';
+        ctx.font = 'bold 14px monospace';
+        ctx.fillText(line, 226, 266 + idx * 34);
+      });
     }
   }
+
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -98,11 +116,11 @@ function createRugTexture(): THREE.CanvasTexture {
   if (ctx) {
     ctx.fillStyle = '#ff8c1a';
     ctx.fillRect(0, 0, 512, 512);
-    ctx.fillStyle = '#ffbe3b';
+    ctx.fillStyle = '#ffb838';
     ctx.fillRect(42, 42, 428, 428);
-    ctx.fillStyle = '#ffe066';
+    ctx.fillStyle = '#ffd966';
     ctx.fillRect(92, 92, 328, 328);
-    ctx.fillStyle = '#fff099';
+    ctx.fillStyle = '#ffebb3';
     ctx.fillRect(148, 148, 216, 216);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -110,95 +128,100 @@ function createRugTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export function createHeroWorkstationScene(renderer: THREE.WebGLRenderer): SceneController {
+export function createHeroWorkstationScene(
+  renderer: THREE.WebGLRenderer,
+  envMap?: THREE.Texture,
+): SceneController {
   const scene = new THREE.Scene();
+  if (envMap) {
+    scene.environment = envMap;
+    scene.environmentIntensity = 0.58;
+  }
 
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-  camera.position.set(2.9, 2.75, 5.2);
-  camera.lookAt(0.05, 1.05, 0);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 45);
+  camera.position.set(3.05, 2.68, 5.1);
+  camera.lookAt(0.05, 1.08, 0.04);
 
-  // Soft studio lighting
-  const hemi = new THREE.HemisphereLight(0xfffaf0, 0xe8d5ba, 1.15);
+  const hemi = new THREE.HemisphereLight(0xfffaf2, 0xe4d1b8, 1.0);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xfff6e8, 1.45);
-  keyLight.position.set(4.5, 7.2, 5.5);
+  const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.5);
+  keyLight.position.set(4.8, 7.5, 5.4);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.camera.near = 1;
-  keyLight.shadow.camera.far = 20;
+  keyLight.shadow.camera.far = 22;
   keyLight.shadow.camera.left = -4.2;
   keyLight.shadow.camera.right = 4.2;
   keyLight.shadow.camera.top = 4.2;
   keyLight.shadow.camera.bottom = -4.2;
-  keyLight.shadow.bias = -0.0005;
+  keyLight.shadow.bias = -0.0004;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x6eb6ff, 0.52);
-  rimLight.position.set(-4.5, 3.2, -3.5);
+  const rimLight = new THREE.DirectionalLight(0x6eb6ff, 0.55);
+  rimLight.position.set(-4.5, 3.4, -3.5);
   scene.add(rimLight);
 
   const root = new THREE.Group();
-  root.position.set(0.08, -0.25, 0);
+  root.position.set(0.05, -0.22, 0);
   scene.add(root);
 
-  // Materials
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xfbf8f3, roughness: 0.42 });
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0xc99663, roughness: 0.65 });
-  const darkBezelMat = new THREE.MeshStandardMaterial({ color: 0x2a2f3d, roughness: 0.35 });
-  const orangeMat = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: 0.45 });
-  const blueMat = new THREE.MeshStandardMaterial({ color: 0x0d339e, roughness: 0.45 });
-  const yellowMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.42 });
-  const greenMat = new THREE.MeshStandardMaterial({ color: 0x43b549, roughness: 0.55 });
-  const potMat = new THREE.MeshStandardMaterial({ color: 0xdfd3c3, roughness: 0.62 });
+  const ceramicWhite = new THREE.MeshStandardMaterial({ color: 0xfbf8f3, roughness: 0.36, metalness: 0.04 });
+  const oakWood = new THREE.MeshStandardMaterial({ color: 0xc99663, roughness: 0.6 });
+  const darkSlate = new THREE.MeshStandardMaterial({ color: 0x1e2536, roughness: 0.28, metalness: 0.2 });
+  const brushedAluminum = new THREE.MeshStandardMaterial({ color: 0xd4dbe6, roughness: 0.25, metalness: 0.62 });
+  const orangeMat = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: 0.38 });
+  const royalBlueMat = new THREE.MeshStandardMaterial({ color: 0x0d339e, roughness: 0.4 });
+  const yellowMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.4 });
+  const greenMat = new THREE.MeshStandardMaterial({ color: 0x34a862, roughness: 0.5 });
+  const terracottaMat = new THREE.MeshStandardMaterial({ color: 0xd97a4a, roughness: 0.58 });
 
   const disposables: Array<{ dispose: () => void }> = [];
 
-  // Floor shadow catcher + Orange/yellow rug
+  // Warm striped rounded rug
   const rugTex = createRugTexture();
   disposables.push(rugTex);
   const rug = new THREE.Mesh(
-    new THREE.BoxGeometry(3.8, 0.035, 3.0),
+    new RoundedBoxGeometry(3.85, 0.04, 3.05, 4, 0.018),
     new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.85 }),
   );
-  rug.position.set(-0.15, 0.02, 0.25);
-  rug.rotation.y = -0.18;
+  rug.position.set(-0.12, 0.02, 0.25);
+  rug.rotation.y = -0.16;
   rug.receiveShadow = true;
   root.add(rug);
 
-  // Minimalist desk
+  // Minimalist rounded white desk with oak legs
   const deskGroup = new THREE.Group();
-  deskGroup.position.set(0.18, 0, -0.32);
+  deskGroup.position.set(0.16, 0, -0.34);
   root.add(deskGroup);
 
-  const tabletop = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.1, 1.15), whiteMat);
+  const tabletop = new THREE.Mesh(new RoundedBoxGeometry(2.85, 0.1, 1.18, 4, 0.036), ceramicWhite);
   tabletop.position.y = 1.02;
   tabletop.castShadow = true;
   tabletop.receiveShadow = true;
   deskGroup.add(tabletop);
 
-  // 4 Tapered wood legs
-  const legGeo = new THREE.CylinderGeometry(0.042, 0.032, 1.0, 14);
+  const legGeo = new THREE.CylinderGeometry(0.044, 0.032, 1.0, 16);
   [
-    [-1.22, -0.44],
-    [1.22, -0.44],
-    [-1.22, 0.44],
-    [1.22, 0.44],
+    [-1.24, -0.44],
+    [1.24, -0.44],
+    [-1.24, 0.44],
+    [1.24, 0.44],
   ].forEach(([x, z]) => {
-    const leg = new THREE.Mesh(legGeo, woodMat);
+    const leg = new THREE.Mesh(legGeo, oakWood);
     leg.position.set(x, 0.5, z);
     leg.castShadow = true;
     deskGroup.add(leg);
   });
 
-  // Dual Monitors
-  const editorTex = createCodeTexture('editor');
-  const treeTex = createCodeTexture('tree');
-  disposables.push(editorTex, treeTex);
+  // Dual beveled monitors
+  const primaryTex = createCodeDisplayTexture('primary');
+  const secondaryTex = createCodeDisplayTexture('secondary');
+  disposables.push(primaryTex, secondaryTex);
 
   const buildMonitor = (tex: THREE.CanvasTexture, width: number, height: number): THREE.Group => {
     const mGroup = new THREE.Group();
-    const bezel = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.065), darkBezelMat);
+    const bezel = new THREE.Mesh(new RoundedBoxGeometry(width, height, 0.068, 4, 0.024), darkSlate);
     bezel.position.y = height / 2 + 0.2;
     bezel.castShadow = true;
     mGroup.add(bezel);
@@ -210,91 +233,95 @@ export function createHeroWorkstationScene(renderer: THREE.WebGLRenderer): Scene
     screen.position.set(0, height / 2 + 0.2, 0.036);
     mGroup.add(screen);
 
-    const neck = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.24, 0.06), darkBezelMat);
+    const neck = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.24, 0.06, 2, 0.015), brushedAluminum);
     neck.position.set(0, 0.12, -0.02);
     mGroup.add(neck);
 
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.03, 0.22), darkBezelMat);
+    const base = new THREE.Mesh(new RoundedBoxGeometry(0.38, 0.03, 0.22, 3, 0.012), brushedAluminum);
     base.position.y = 0.015;
     mGroup.add(base);
 
     return mGroup;
   };
 
-  const rightMonitor = buildMonitor(editorTex, 1.12, 0.68);
-  rightMonitor.position.set(0.36, 1.07, -0.22);
+  const rightMonitor = buildMonitor(primaryTex, 1.18, 0.7);
+  rightMonitor.position.set(0.38, 1.07, -0.22);
   rightMonitor.rotation.y = -0.18;
   deskGroup.add(rightMonitor);
 
-  const leftMonitor = buildMonitor(treeTex, 0.96, 0.62);
-  leftMonitor.position.set(-0.66, 1.07, -0.15);
-  leftMonitor.rotation.y = 0.26;
+  const leftMonitor = buildMonitor(secondaryTex, 0.98, 0.64);
+  leftMonitor.position.set(-0.68, 1.07, -0.14);
+  leftMonitor.rotation.y = 0.28;
   deskGroup.add(leftMonitor);
 
-  // Keyboard & Mouse
-  const keyboard = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.028, 0.19), darkBezelMat);
-  keyboard.position.set(-0.02, 1.085, 0.25);
+  // Mechanical Keyboard + Mouse
+  const keyboard = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.032, 0.2, 3, 0.012), darkSlate);
+  keyboard.position.set(0.02, 1.086, 0.26);
   keyboard.castShadow = true;
   deskGroup.add(keyboard);
 
-  const mouse = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.06, 8, 12), whiteMat);
-  mouse.rotation.x = Math.PI / 2;
-  mouse.position.set(0.42, 1.09, 0.27);
+  const escKey = new THREE.Mesh(new RoundedBoxGeometry(0.055, 0.02, 0.045, 2, 0.006), orangeMat);
+  escKey.position.set(-0.22, 1.105, 0.21);
+  deskGroup.add(escKey);
+
+  const mouse = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.042, 0.16, 4, 0.018), ceramicWhite);
+  mouse.position.set(0.46, 1.09, 0.28);
   mouse.castShadow = true;
   deskGroup.add(mouse);
 
-  // Jhonny's Coffee Mug + animated steam
+  // Jhonny's Coffee Mug + Animated Steam Rings
   const mugGroup = new THREE.Group();
-  mugGroup.position.set(-0.98, 1.07, 0.22);
+  mugGroup.position.set(-1.02, 1.07, 0.24);
   deskGroup.add(mugGroup);
 
-  const mugBody = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.078, 0.18, 20), whiteMat);
-  mugBody.position.y = 0.09;
+  const mugBody = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.08, 0.19, 22), ceramicWhite);
+  mugBody.position.y = 0.095;
   mugBody.castShadow = true;
   mugGroup.add(mugBody);
 
   const coffeeTop = new THREE.Mesh(
-    new THREE.CircleGeometry(0.072, 18),
-    new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.2 }),
+    new THREE.CircleGeometry(0.075, 20),
+    new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.18 }),
   );
   coffeeTop.rotation.x = -Math.PI / 2;
-  coffeeTop.position.y = 0.175;
+  coffeeTop.position.y = 0.184;
   mugGroup.add(coffeeTop);
 
   const mugHandle = new THREE.Mesh(
-    new THREE.TorusGeometry(0.055, 0.016, 10, 18, Math.PI),
+    new THREE.TorusGeometry(0.056, 0.016, 10, 18, Math.PI),
     orangeMat,
   );
-  mugHandle.position.set(-0.08, 0.095, 0);
+  mugHandle.position.set(-0.082, 0.098, 0);
   mugHandle.rotation.z = Math.PI / 2;
   mugGroup.add(mugHandle);
 
-  const steamSpheres: THREE.Mesh[] = [];
+  const steamRings: THREE.Mesh[] = [];
   const steamMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.52,
     roughness: 1,
   });
   for (let i = 0; i < 3; i++) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.032 - i * 0.004, 10, 10), steamMat);
-    s.position.set((i - 1) * 0.02, 0.24 + i * 0.09, 0);
-    mugGroup.add(s);
-    steamSpheres.push(s);
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.008, 8, 18), steamMat);
+    r.rotation.x = Math.PI / 2;
+    r.position.y = 0.24 + i * 0.09;
+    mugGroup.add(r);
+    steamRings.push(r);
   }
 
   // Yellow desk speaker + floating notes
   const speaker = new THREE.Group();
-  speaker.position.set(1.02, 1.07, 0.12);
+  speaker.position.set(1.06, 1.07, 0.12);
   speaker.rotation.y = -0.35;
   deskGroup.add(speaker);
 
-  const speakerBox = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.2), yellowMat);
+  const speakerBox = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.3, 0.2, 4, 0.035), yellowMat);
   speakerBox.position.y = 0.15;
   speakerBox.castShadow = true;
   speaker.add(speakerBox);
 
-  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 20), darkBezelMat);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 20), darkSlate);
   cone.rotation.x = Math.PI / 2;
   cone.position.set(0, 0.16, 0.095);
   speaker.add(cone);
@@ -310,69 +337,61 @@ export function createHeroWorkstationScene(renderer: THREE.WebGLRenderer): Scene
     notes.push(note);
   });
 
-  // Mini Rubik's Cube
-  const rubik = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), blueMat);
-  rubik.position.set(0.76, 1.14, 0.26);
-  rubik.rotation.y = 0.4;
-  rubik.castShadow = true;
-  deskGroup.add(rubik);
-
   // Wall corkboard with pinned notes
   const boardGroup = new THREE.Group();
-  boardGroup.position.set(0.32, 2.38, -0.98);
+  boardGroup.position.set(0.35, 2.4, -0.98);
   root.add(boardGroup);
 
-  const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.92, 0.06), woodMat);
+  const boardFrame = new THREE.Mesh(new RoundedBoxGeometry(1.56, 0.94, 0.065, 3, 0.025), oakWood);
   boardFrame.castShadow = true;
   boardGroup.add(boardFrame);
 
   const cork = new THREE.Mesh(
-    new THREE.BoxGeometry(1.38, 0.78, 0.07),
+    new RoundedBoxGeometry(1.42, 0.8, 0.072, 3, 0.015),
     new THREE.MeshStandardMaterial({ color: 0x9b7e62, roughness: 0.9 }),
   );
   boardGroup.add(cork);
 
   const note1 = new THREE.Mesh(
-    new THREE.BoxGeometry(0.34, 0.42, 0.02),
+    new THREE.BoxGeometry(0.35, 0.42, 0.02),
     new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.7 }),
   );
-  note1.position.set(-0.28, 0.04, 0.045);
-  note1.rotation.z = 0.08;
+  note1.position.set(-0.28, 0.04, 0.046);
+  note1.rotation.z = 0.07;
   boardGroup.add(note1);
 
-  const note2 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.02), whiteMat);
-  note2.position.set(0.28, -0.06, 0.045);
-  note2.rotation.z = -0.09;
+  const note2 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.02), ceramicWhite);
+  note2.position.set(0.28, -0.06, 0.046);
+  note2.rotation.z = -0.08;
   boardGroup.add(note2);
 
-  const pinMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 });
-  const pin1 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), pinMat);
+  const pinMat = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: 0.3 });
+  const pin1 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 12), pinMat);
   pin1.position.set(-0.28, 0.2, 0.075);
-  const pin2 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), pinMat);
+  const pin2 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 12), pinMat);
   pin2.position.set(0.28, 0.08, 0.075);
   boardGroup.add(pin1, pin2);
 
-  // Wall Shelf with books & mini cactus
+  // Wall shelf with books & mini cactus
   const shelfGroup = new THREE.Group();
-  shelfGroup.position.set(-1.12, 2.22, -0.92);
+  shelfGroup.position.set(-1.12, 2.24, -0.92);
   root.add(shelfGroup);
 
-  const shelfBoard = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.07, 0.28), woodMat);
+  const shelfBoard = new THREE.Mesh(new RoundedBoxGeometry(0.94, 0.07, 0.28, 3, 0.02), oakWood);
   shelfBoard.castShadow = true;
   shelfGroup.add(shelfBoard);
 
-  const bookColors = [0x93c5fd, 0xff8000, 0x0d339e];
-  bookColors.forEach((col, i) => {
+  [0x93c5fd, 0xff8000, 0x0d339e].forEach((col, i) => {
     const book = new THREE.Mesh(
-      new THREE.BoxGeometry(0.09, 0.34 - i * 0.02, 0.2),
-      new THREE.MeshStandardMaterial({ color: col, roughness: 0.65 }),
+      new RoundedBoxGeometry(0.09, 0.34 - i * 0.02, 0.2, 2, 0.012),
+      new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 }),
     );
     book.position.set(-0.3 + i * 0.105, 0.2, 0);
     book.castShadow = true;
     shelfGroup.add(book);
   });
 
-  const miniPot = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.075, 0.14, 16), whiteMat);
+  const miniPot = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.075, 0.14, 18), ceramicWhite);
   miniPot.position.set(0.24, 0.105, 0);
   shelfGroup.add(miniPot);
 
@@ -380,18 +399,18 @@ export function createHeroWorkstationScene(renderer: THREE.WebGLRenderer): Scene
   cactus.position.set(0.24, 0.24, 0);
   shelfGroup.add(cactus);
 
-  // Floor potted plant on right
+  // Floor potted plant (right corner)
   const plantGroup = new THREE.Group();
   plantGroup.position.set(1.62, 0, 0.62);
   root.add(plantGroup);
 
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.21, 0.44, 20), potMat);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.21, 0.44, 24), terracottaMat);
   pot.position.y = 0.22;
   pot.castShadow = true;
   plantGroup.add(pot);
 
   for (let i = 0; i < 5; i++) {
-    const leaf = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.36, 8, 12), greenMat);
+    const leaf = new THREE.Mesh(new THREE.CapsuleGeometry(0.088, 0.36, 8, 12), greenMat);
     const angle = (i / 5) * Math.PI * 2;
     leaf.position.set(Math.cos(angle) * 0.14, 0.58 + (i % 2) * 0.08, Math.sin(angle) * 0.14);
     leaf.rotation.set(Math.sin(angle) * 0.55, angle, -Math.cos(angle) * 0.55);
@@ -399,35 +418,39 @@ export function createHeroWorkstationScene(renderer: THREE.WebGLRenderer): Scene
     plantGroup.add(leaf);
   }
 
-  // Modern white swivel chair
+  // Sleek Beveled Ergonomic Swivel Chair
   const chairGroup = new THREE.Group();
   chairGroup.position.set(0.02, 0, 0.54);
   chairGroup.rotation.y = Math.PI - 0.72;
   root.add(chairGroup);
 
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.08, 0.62), whiteMat);
+  const seat = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.095, 0.64, 4, 0.036), ceramicWhite);
   seat.position.y = 0.64;
   seat.castShadow = true;
   chairGroup.add(seat);
 
-  const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.66, 0.08), whiteMat);
-  backrest.position.set(0, 0.99, -0.28);
+  const backrest = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.74, 0.09, 4, 0.036), ceramicWhite);
+  backrest.position.set(0, 1.03, -0.28);
   backrest.rotation.x = -0.08;
   backrest.castShadow = true;
   chairGroup.add(backrest);
 
-  const chairPost = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.52, 12), darkBezelMat);
+  const backAccent = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.055, 0.03, 2, 0.014), royalBlueMat);
+  backAccent.position.set(0, 1.18, -0.335);
+  chairGroup.add(backAccent);
+
+  const chairPost = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.52, 16), brushedAluminum);
   chairPost.position.y = 0.36;
   chairGroup.add(chairPost);
 
-  for (let i = 0; i < 4; i++) {
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.05), darkBezelMat);
+  for (let i = 0; i < 5; i++) {
+    const arm = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.042, 0.05, 2, 0.014), darkSlate);
     arm.position.y = 0.1;
-    arm.rotation.y = (i * Math.PI) / 4;
+    arm.rotation.y = (i * Math.PI * 2) / 5;
     chairGroup.add(arm);
   }
 
-  // Developer Avatar sitting at the desk, facing monitors and looking toward viewer
+  // Redesigned Developer Avatar ("otro chico") sitting at the desk
   const avatar = buildAvatar('seated');
   avatar.group.position.set(0.02, 0.08, 0.46);
   avatar.group.rotation.y = Math.PI - 0.72;
@@ -441,33 +464,38 @@ export function createHeroWorkstationScene(renderer: THREE.WebGLRenderer): Scene
       smoothX += (pointerX - smoothX) * 0.07;
       smoothY += (pointerY - smoothY) * 0.07;
 
-      // Avatar turns head softly toward viewer/cursor
-      avatar.headGroup.rotation.y = -1.88 + smoothX * 0.32;
-      avatar.headGroup.rotation.x = 0.06 + smoothY * 0.16;
+      // Natural head greeting toward viewer + cursor follow
+      avatar.headGroup.rotation.y = -1.86 + smoothX * 0.32;
+      avatar.headGroup.rotation.x = 0.05 + smoothY * 0.16;
 
-      // Subtle typing hand cadence
-      avatar.leftArm.rotation.x = -0.95 + Math.sin(elapsed * 6.5) * 0.05;
-      avatar.rightArm.rotation.x = -0.95 + Math.cos(elapsed * 7.2) * 0.05;
-
-      // Coffee steam rising smoothly
-      steamSpheres.forEach((s, idx) => {
-        const cycle = (elapsed * 0.55 + idx * 0.33) % 1;
-        s.position.y = 0.22 + cycle * 0.32;
-        s.position.x = Math.sin(elapsed * 2 + idx) * 0.025;
-        const scale = 0.65 + cycle * 0.55;
-        s.scale.setScalar(scale);
+      // Subtle natural eye blink every ~4 seconds
+      const blinkCycle = elapsed % 4.2;
+      const eyeScaleY = blinkCycle > 4.04 ? 0.12 : 1.0;
+      avatar.eyes.forEach((eye) => {
+        eye.scale.y = eyeScaleY;
       });
 
-      // Music notes bobbing
+      // Rhythmic typing hands
+      avatar.leftArm.rotation.x = -0.92 + Math.sin(elapsed * 6.5) * 0.045;
+      avatar.rightArm.rotation.x = -0.92 + Math.cos(elapsed * 7.1) * 0.045;
+
+      // Coffee steam rising smoothly
+      steamRings.forEach((r, idx) => {
+        const cycle = (elapsed * 0.5 + idx * 0.33) % 1;
+        r.position.y = 0.22 + cycle * 0.3;
+        r.position.x = Math.sin(elapsed * 2 + idx) * 0.022;
+        const sc = 0.65 + cycle * 0.75;
+        r.scale.set(sc, sc, 1);
+      });
+
       notes.forEach((n, idx) => {
         n.position.y = 0.42 + idx * 0.16 + Math.sin(elapsed * 2.4 + idx * 1.4) * 0.06;
         n.rotation.y = elapsed * 1.5;
       });
 
-      // Subtle camera parallax
-      camera.position.x = 2.85 + smoothX * 0.45;
-      camera.position.y = 2.72 - smoothY * 0.22;
-      camera.lookAt(0.05, 1.05, 0);
+      camera.position.x = 3.05 + smoothX * 0.42;
+      camera.position.y = 2.68 - smoothY * 0.22;
+      camera.lookAt(0.05, 1.08, 0.04);
 
       renderer.render(scene, camera);
     },

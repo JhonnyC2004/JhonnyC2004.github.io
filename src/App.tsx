@@ -2,13 +2,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ambientAudio } from './audio/ambientAudio';
+import { CustomCursor } from './components/CustomCursor';
 import { Header, type NavSectionId } from './components/Header';
 import { PROJECTS } from './data/portfolio';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { AboutHologramSection } from './sections/AboutHologramSection';
 import { ContactSection } from './sections/ContactSection';
 import { Footer } from './sections/Footer';
-import { HeroSection } from './sections/HeroSection';
+import { IntroFlowSection } from './sections/IntroFlowSection';
 import { JourneySection } from './sections/JourneySection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { SkillsSection } from './sections/SkillsSection';
@@ -42,7 +43,14 @@ export function App() {
   });
   const [projectSlug, setProjectSlug] = useState<string | null>(() => getSlugFromLocation());
   const [activeSection, setActiveSection] = useState<NavSectionId | null>(null);
+  const [audioPlaying, setAudioPlaying] = useState<boolean>(() => ambientAudio.isPlaying());
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => ambientAudio.subscribe(setAudioPlaying), []);
+
+  const handleToggleAudio = useCallback(() => {
+    ambientAudio.toggle();
+  }, []);
 
   const activeProject = useMemo(
     () => (projectSlug ? PROJECTS.find((p) => p.slug === projectSlug) ?? null : null),
@@ -66,12 +74,12 @@ export function App() {
     };
   }, []);
 
-  // Smooth scrolling with Lenis
+  // Smooth scrolling with Lenis synchronized to GSAP ScrollTrigger
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.15,
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.35,
     });
     lenisRef.current = lenis;
 
@@ -91,7 +99,7 @@ export function App() {
     };
   }, []);
 
-  // Scroll-reveal animations & active nav tracking on Home view
+  // Scroll-reveal choreography, project mockup parallax & active nav tracking
   useEffect(() => {
     if (activeProject) {
       setActiveSection(null);
@@ -103,11 +111,11 @@ export function App() {
       gsap.utils.toArray<HTMLElement>('.reveal-item').forEach((item) => {
         gsap.fromTo(
           item,
-          { y: 26, opacity: 0 },
+          { y: 28, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.65,
+            duration: 0.7,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: item,
@@ -117,16 +125,39 @@ export function App() {
           },
         );
       });
+
+      gsap.utils.toArray<HTMLElement>('.project-thumb-wrap').forEach((thumb) => {
+        gsap.fromTo(
+          thumb,
+          { y: 18, scale: 0.96 },
+          {
+            y: -10,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: thumb,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          },
+        );
+      });
     });
 
     const detectActiveSection = () => {
-      const marker = window.scrollY + window.innerHeight * 0.35;
-      if (window.scrollY < window.innerHeight * 0.45) {
+      const marker = window.scrollY + window.innerHeight * 0.42;
+      const aboutAnchor = document.getElementById('about');
+      const aboutTop = aboutAnchor
+        ? aboutAnchor.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.35
+        : window.innerHeight * 1.1;
+
+      if (window.scrollY < aboutTop) {
         setActiveSection(null);
         return;
       }
 
-      let found: NavSectionId | null = null;
+      let found: NavSectionId | null = 'about';
       for (const id of TRACKED_SECTIONS) {
         const el = document.getElementById(id);
         if (!el) continue;
@@ -155,7 +186,7 @@ export function App() {
 
   const handleScrollTop = useCallback(() => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.0 });
+      lenisRef.current.scrollTo(0, { duration: 1.05 });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -165,7 +196,10 @@ export function App() {
     const el = document.getElementById(sectionId);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: sectionId === 'about' ? 0 : -40, duration: 1.1 });
+      lenisRef.current.scrollTo(el, {
+        offset: sectionId === 'about' ? 0 : -40,
+        duration: 1.15,
+      });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -190,9 +224,13 @@ export function App() {
 
   return (
     <>
+      <CustomCursor />
+
       <Header
         locale={locale}
         onToggleLocale={handleToggleLocale}
+        audioPlaying={audioPlaying}
+        onToggleAudio={handleToggleAudio}
         activeSection={activeSection}
         onNavigateSection={handleNavigateSection}
         onScrollTop={handleScrollTop}
@@ -209,11 +247,12 @@ export function App() {
         />
       ) : (
         <main>
-          <HeroSection
+          <IntroFlowSection
             locale={locale}
+            audioPlaying={audioPlaying}
+            onToggleAudio={handleToggleAudio}
             onViewProjects={() => handleNavigateSection('projects')}
           />
-          <AboutHologramSection locale={locale} />
           <SkillsSection locale={locale} />
           <JourneySection locale={locale} />
           <ProjectsSection locale={locale} onSelectProject={handleSelectProject} />

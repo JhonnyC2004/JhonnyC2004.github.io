@@ -1,23 +1,31 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { buildAvatar } from './avatarBuilder';
 import type { SceneController } from './HeroWorkstationScene';
 
-export function createContactDeliveryScene(renderer: THREE.WebGLRenderer): SceneController {
+export function createContactDeliveryScene(
+  renderer: THREE.WebGLRenderer,
+  envMap?: THREE.Texture,
+): SceneController {
   const scene = new THREE.Scene();
+  if (envMap) {
+    scene.environment = envMap;
+    scene.environmentIntensity = 0.6;
+  }
 
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-  camera.position.set(1.2, 1.85, 4.7);
-  camera.lookAt(0, 1.08, 0);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 45);
+  camera.position.set(1.25, 1.88, 4.8);
+  camera.lookAt(0, 1.1, 0);
 
-  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x3b5998, 1.25);
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x3b5998, 1.2);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.4);
+  const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.45);
   keyLight.position.set(4, 6, 4.5);
   keyLight.castShadow = true;
   scene.add(keyLight);
 
-  const blueFill = new THREE.DirectionalLight(0x38bdf8, 0.7);
+  const blueFill = new THREE.DirectionalLight(0x38bdf8, 0.72);
   blueFill.position.set(-4, 3, 2);
   scene.add(blueFill);
 
@@ -25,22 +33,22 @@ export function createContactDeliveryScene(renderer: THREE.WebGLRenderer): Scene
   root.position.set(0.15, -0.1, 0);
   scene.add(root);
 
-  // Avatar in confident pose
+  // Redesigned Avatar giving a friendly wave
   const avatar = buildAvatar('contact');
-  avatar.group.position.set(-0.35, 0.12, 0);
-  avatar.group.rotation.y = 0.25;
+  avatar.group.position.set(-0.34, 0.12, 0);
+  avatar.group.rotation.y = 0.22;
   root.add(avatar.group);
 
-  // Stacked cardboard delivery boxes
-  const boxMat1 = new THREE.MeshStandardMaterial({ color: 0xd4a373, roughness: 0.78 });
-  const boxMat2 = new THREE.MeshStandardMaterial({ color: 0xc6915f, roughness: 0.8 });
+  // Beveled delivery boxes + floating sealed envelopes
+  const boxMat1 = new THREE.MeshStandardMaterial({ color: 0xd4a373, roughness: 0.76 });
+  const boxMat2 = new THREE.MeshStandardMaterial({ color: 0xc6915f, roughness: 0.78 });
   const tapeMat = new THREE.MeshStandardMaterial({ color: 0xf4e3c9, roughness: 0.5 });
-  const sealMat = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: 0.35 });
-  const envelopeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42 });
+  const sealMat = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: 0.32 });
+  const envelopeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.38 });
 
   const makeBox = (w: number, h: number, d: number, mat: THREE.Material): THREE.Group => {
     const g = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    const body = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, 0.03), mat);
     body.castShadow = true;
     body.receiveShadow = true;
     g.add(body);
@@ -49,7 +57,7 @@ export function createContactDeliveryScene(renderer: THREE.WebGLRenderer): Scene
     tape.position.y = h / 2 - 0.005;
     g.add(tape);
 
-    const label = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.015), envelopeMat);
+    const label = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.12, 0.016, 2, 0.006), envelopeMat);
     label.position.set(w * 0.16, 0.04, d / 2 + 0.006);
     g.add(label);
 
@@ -71,12 +79,11 @@ export function createContactDeliveryScene(renderer: THREE.WebGLRenderer): Scene
   b3.rotation.y = 0.35;
   root.add(b3);
 
-  // Floating envelopes with orange wax seals
   const envelopes: Array<{ group: THREE.Group; baseY: number; phase: number }> = [];
   const envPositions: Array<[number, number, number, number]> = [
-    [-1.12, 1.52, 0.38, 0.2],
-    [0.95, 1.55, 0.35, -0.3],
-    [0.18, 2.25, -0.35, 0.15],
+    [-1.12, 1.54, 0.38, 0.2],
+    [0.98, 1.56, 0.35, -0.26],
+    [0.2, 2.28, -0.35, 0.15],
   ];
 
   envPositions.forEach(([x, y, z, rz], idx) => {
@@ -84,13 +91,13 @@ export function createContactDeliveryScene(renderer: THREE.WebGLRenderer): Scene
     eg.position.set(x, y, z);
     eg.rotation.set(0.18, -0.25 + idx * 0.3, rz);
 
-    const card = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.025), envelopeMat);
+    const card = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.29, 0.028, 3, 0.012), envelopeMat);
     card.castShadow = true;
     eg.add(card);
 
-    const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.032, 18), sealMat);
+    const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.032, 20), sealMat);
     seal.rotation.x = Math.PI / 2;
-    seal.position.set(0, -0.01, 0.012);
+    seal.position.set(0, -0.01, 0.014);
     eg.add(seal);
 
     root.add(eg);
@@ -108,6 +115,16 @@ export function createContactDeliveryScene(renderer: THREE.WebGLRenderer): Scene
       avatar.headGroup.rotation.y = smoothX * 0.38;
       avatar.headGroup.rotation.x = smoothY * 0.18;
       avatar.group.position.y = 0.12 + Math.sin(elapsed * 1.6) * 0.025;
+
+      // Subtle breathing motion in confident crossed-arm pose
+      avatar.leftArm.rotation.x = -0.88 + Math.sin(elapsed * 1.6) * 0.02;
+      avatar.rightArm.rotation.x = -0.82 + Math.sin(elapsed * 1.6) * 0.02;
+
+      const blinkCycle = elapsed % 4.5;
+      const eyeScaleY = blinkCycle > 4.35 ? 0.12 : 1.0;
+      avatar.eyes.forEach((eye) => {
+        eye.scale.y = eyeScaleY;
+      });
 
       envelopes.forEach((item) => {
         item.group.position.y = item.baseY + Math.sin(elapsed * 1.9 + item.phase) * 0.09;

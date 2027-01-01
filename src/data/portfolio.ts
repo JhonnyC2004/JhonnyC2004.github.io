@@ -1,4 +1,5 @@
 import type {
+  CertificateItem,
   EducationItem,
   ExperienceItem,
   Locale,
@@ -18,10 +19,13 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/jhonny-coello',
   // Reemplaza por tu enlace real de Formspree (ej. https://formspree.io/f/tu_id)
   formspreeAction: '',
-  // Reemplaza por tu número en formato internacional si deseas activar WhatsApp
-  whatsappUrl: 'mailto:jhonnyc2004@outlook.com?subject=Contacto%20desde%20tu%20portfolio',
-  // Coloca tu PDF en public/Jhonny_Coello_CV.pdf y cambia a './Jhonny_Coello_CV.pdf' cuando quieras
-  cvUrl: './cv.html',
+  whatsappUrl:
+    'https://wa.me/593967533006?text=Hola%20Jhonny%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo.',
+  // CV PDFs reales en español e inglés (cambia automáticamente según el idioma activo)
+  cvUrls: {
+    es: './cv/Jhonny_Coello_CV_ES.pdf',
+    en: './cv/Jhonny_Coello_CV_EN.pdf',
+  } as Record<Locale, string>,
 };
 
 export const UI_COPY: Record<
@@ -39,6 +43,8 @@ export const UI_COPY: Record<
       backToTop: string;
       openMenu: string;
       closeMenu: string;
+      enableMusic: string;
+      muteMusic: string;
     };
     hero: {
       eyebrow: string;
@@ -67,6 +73,18 @@ export const UI_COPY: Record<
       experienceTitle: string;
       currentBadge: string;
       educationTitle: string;
+      languagesBadge: string;
+      certificatesTitle: string;
+      certificatesSubtitle: string;
+      filterAll: string;
+      filterBootcamps: string;
+      filterAi: string;
+      filterCloud: string;
+      filterDev: string;
+      viewPdf: string;
+      verifiedBadge: string;
+      showAllCerts: string;
+      showLessCerts: string;
     };
     projects: {
       badge: string;
@@ -120,6 +138,8 @@ export const UI_COPY: Record<
       backToTop: 'Volver arriba',
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
+      enableMusic: 'Activar música de fondo',
+      muteMusic: 'Desactivar música de fondo',
     },
     hero: {
       eyebrow: 'Arquitectura de Software · Full-Stack & Cloud',
@@ -160,6 +180,19 @@ export const UI_COPY: Record<
       experienceTitle: 'Experiencia y Proyectos',
       currentBadge: 'ACTUAL',
       educationTitle: 'Educación',
+      languagesBadge: 'Idiomas · Español (Nativo) · Inglés (Avanzado)',
+      certificatesTitle: 'Certificados y Bootcamps',
+      certificatesSubtitle:
+        'Formación continua en Ingeniería de IA, agentes, Cloud (AWS / Azure), DevOps y desarrollo full-stack.',
+      filterAll: 'Todos',
+      filterBootcamps: 'Bootcamps',
+      filterAi: 'IA & Agentes',
+      filterCloud: 'Cloud & DevOps',
+      filterDev: 'Desarrollo & Git',
+      viewPdf: 'Ver PDF',
+      verifiedBadge: 'Acreditado',
+      showAllCerts: 'Ver los 27 certificados',
+      showLessCerts: 'Mostrar destacados',
     },
     projects: {
       badge: 'SELECCIONADOS',
@@ -196,7 +229,7 @@ export const UI_COPY: Record<
       formMessage: 'MENSAJE',
       formMessagePlaceholder: 'Cuéntame brevemente qué tienes en mente...',
       sendButton: 'ENVIAR MENSAJE',
-      directEmailButton: 'EMAIL DIRECTO',
+      directEmailButton: 'WHATSAPP',
       sentSuccess: 'Mensaje enviado correctamente. Te responderé muy pronto.',
       mailtoOpened: 'Abrí tu cliente de correo con el mensaje listo para enviar.',
     },
@@ -220,6 +253,8 @@ export const UI_COPY: Record<
       backToTop: 'Back to top',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
+      enableMusic: 'Enable background music',
+      muteMusic: 'Mute background music',
     },
     hero: {
       eyebrow: 'Software Architecture · Full-Stack & Cloud',
@@ -260,6 +295,19 @@ export const UI_COPY: Record<
       experienceTitle: 'Experience & Work',
       currentBadge: 'CURRENT',
       educationTitle: 'Education',
+      languagesBadge: 'Languages · Spanish (Native) · English (Advanced)',
+      certificatesTitle: 'Certifications & Bootcamps',
+      certificatesSubtitle:
+        'Continuous training across AI Engineering, agentic workflows, Cloud (AWS / Azure), DevOps, and full-stack development.',
+      filterAll: 'All',
+      filterBootcamps: 'Bootcamps',
+      filterAi: 'AI & Agents',
+      filterCloud: 'Cloud & DevOps',
+      filterDev: 'Development & Git',
+      viewPdf: 'View PDF',
+      verifiedBadge: 'Verified',
+      showAllCerts: 'Show all 27 certificates',
+      showLessCerts: 'Show highlights',
     },
     projects: {
       badge: 'SELECTED',
@@ -296,7 +344,7 @@ export const UI_COPY: Record<
       formMessage: 'MESSAGE',
       formMessagePlaceholder: 'Tell me briefly what you have in mind...',
       sendButton: 'SEND MESSAGE',
-      directEmailButton: 'DIRECT EMAIL',
+      directEmailButton: 'WHATSAPP',
       sentSuccess: 'Message sent successfully. I will get back to you soon.',
       mailtoOpened: 'Opened your mail client with your message ready to send.',
     },
@@ -441,20 +489,432 @@ export const EXPERIENCES: ExperienceItem[] = [
       ],
     },
   },
+  {
+    id: 'aws-ug-bootcamp',
+    organization: 'Universidad de Guayaquil · AWS Cloud Bootcamp',
+    period: { es: 'Nov 2026', en: 'Nov 2026' },
+    engagement: { es: 'Arquitectura Cloud', en: 'Cloud Architecture' },
+    role: {
+      es: 'Arquitectura Cloud e Infraestructura Serverless',
+      en: 'Cloud Architecture & Serverless Infrastructure',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Diseño y despliegue de APIs REST (GET/POST, CORS y Amazon API Gateway) con arquitecturas Serverless en AWS Lambda (Python + Boto3) y DynamoDB.',
+        'Contenerización de aplicaciones con Docker, publicación de imágenes en Amazon ECR y despliegue automatizado en Elastic Beanstalk.',
+      ],
+      en: [
+        'Designed and deployed REST APIs (GET/POST, CORS, Amazon API Gateway) and Serverless AWS Lambda functions in Python (Boto3) backed by DynamoDB.',
+        'Containerized applications with Docker, published images to Amazon ECR, and automated production deployments on Elastic Beanstalk.',
+      ],
+    },
+  },
+  {
+    id: 'microsoft-agents-league',
+    organization: 'Microsoft Agents League Hackathon',
+    period: { es: 'Sep 2026', en: 'Sep 2026' },
+    engagement: { es: 'Participación e Innovación', en: 'Hackathon & Innovation' },
+    role: {
+      es: 'Arquitectura de Agente Académico de IA',
+      en: 'Academic AI Agent Architecture',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Diseño, arquitectura y propuesta técnica de un agente de IA académico inteligente para la orientación universitaria.',
+        'Implementación de flujos conversacionales automatizados y validación de competencias en Microsoft AI Skills Fest (2026).',
+      ],
+      en: [
+        'Designed, architected, and proposed an intelligent academic AI agent for university student guidance.',
+        'Implemented automated conversational workflows and validated advanced AI skills through Microsoft AI Skills Fest (2026).',
+      ],
+    },
+  },
+  {
+    id: 'comuna-plus',
+    organization: 'Comuna+ · Gestión de Comités Barriales',
+    period: { es: 'Jun 2026', en: 'Jun 2026' },
+    engagement: { es: 'Producto Mobile & UX/UI', en: 'Mobile Product & UX/UI' },
+    role: {
+      es: 'Diseño de Producto, Arquitectura de Flujos y Usabilidad',
+      en: 'Product Design, Flow Architecture & Usability',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Diseño de aplicación móvil con arquitectura de acceso adaptable para dos roles: vecino y directiva/presidente.',
+        'Sistema de diseño, inventario completo de pantallas y mockups de alta fidelidad en Figma.',
+        'Evaluación heurística con Heurio y planificación de pruebas de usabilidad con Maze y cuestionario UEQ.',
+      ],
+      en: [
+        'Designed a mobile neighborhood committee platform with an adaptable dual-role login architecture (resident and board member/president).',
+        'Built a cohesive design system, full screen inventory, and high-fidelity Figma prototypes.',
+        'Conducted heuristic evaluations with Heurio and structured usability testing with Maze and the UEQ framework.',
+      ],
+    },
+  },
+  {
+    id: 'it-ecuador',
+    organization: 'IT Ecuador',
+    period: { es: 'May – Oct 2022', en: 'May – Oct 2022' },
+    engagement: { es: 'Pasantía profesional', en: 'Internship' },
+    role: {
+      es: 'Desarrollador de Software · Pasantía',
+      en: 'Software Developer · Internship',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Integración en entornos reales de desarrollo en producción aplicando estándares de calidad de software.',
+        'Control de versiones colaborativo con Git y optimización de flujos de código en equipo.',
+      ],
+      en: [
+        'Integrated into production development environments applying software quality standards.',
+        'Managed collaborative version control with Git and streamlined team code workflows.',
+      ],
+    },
+  },
 ];
 
 export const EDUCATION: EducationItem[] = [
   {
     id: 'ug',
     degree: {
-      es: 'Ingeniería de Software · Desarrollo de Aplicaciones Web',
-      en: 'Software Engineering · Web Application Development',
+      es: 'Ingeniería de Software',
+      en: 'Software Engineering',
     },
     institution: 'Universidad de Guayaquil',
-    period: { es: '2022 – 2026', en: '2022 – 2026' },
+    period: { es: '2023 – 2028', en: '2023 – 2028' },
     location: 'Guayaquil, Ecuador',
-    status: { es: 'En curso · Etapa final', en: 'In progress · Final stage' },
+    status: { es: 'En curso', en: 'In progress' },
     completed: false,
+    highlight: {
+      es: 'Miembro de Proyecto Células de Alto Rendimiento',
+      en: 'Member of the High-Performance Cells Project',
+    },
+    logo: 'ug',
+  },
+  {
+    id: 'franciscano-salitre',
+    degree: {
+      es: 'Bachiller en Contabilidad',
+      en: 'High School Diploma in Accounting',
+    },
+    institution: 'Unidad Educativa Franciscano Salitre',
+    period: { es: '2016 – 2022', en: '2016 – 2022' },
+    location: 'Guayaquil, Ecuador',
+    status: { es: 'Finalizado', en: 'Completed' },
+    completed: true,
+    highlight: {
+      es: 'Estructuración, depuración y análisis de datos financieros mediante Excel avanzado y ERPs para toma de decisiones.',
+      en: 'Financial data structuring, auditing, and reporting with advanced Excel and ERP systems for decision-making.',
+    },
+    logo: 'school',
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'agentes-ia-mouredev',
+    title: {
+      es: 'Desarrollo con IA: Programa con Agentes',
+      en: 'AI Development: Building with Agents',
+    },
+    issuer: 'MoureDev · BIG school',
+    date: { es: 'Dic 2026', en: 'Dec 2026' },
+    category: 'ai',
+    isBootcamp: true,
+    pdfUrl: './certificates/desarrollo-agentes-ia-mouredev.pdf',
+  },
+  {
+    id: 'bootcamp-aws-ai',
+    title: {
+      es: 'Bootcamp de AWS AI Practitioner',
+      en: 'AWS AI Practitioner Bootcamp',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-aws-ai-practitioner.pdf',
+  },
+  {
+    id: 'bootcamp-devops',
+    title: {
+      es: 'Bootcamp de DevOps (+34 h)',
+      en: 'DevOps Bootcamp (34+ hrs)',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-devops.pdf',
+  },
+  {
+    id: 'bootcamp-agentes-kiro',
+    title: {
+      es: 'Bootcamp Desarrollo basado en Agentes con Kiro',
+      en: 'Agent-Driven Software Development Bootcamp with Kiro',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-agentes-kiro.pdf',
+  },
+  {
+    id: 'bootcamp-aws-fundamentos',
+    title: {
+      es: 'Bootcamp de Fundamentos de AWS',
+      en: 'AWS Fundamentals Bootcamp',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-fundamentos-aws.pdf',
+  },
+  {
+    id: 'bootcamp-sc-900',
+    title: {
+      es: 'Bootcamp SC-900 · Seguridad y Cumplimiento Cloud',
+      en: 'SC-900 Bootcamp · Cloud Security & Compliance',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-sc-900.pdf',
+  },
+  {
+    id: 'claude-code',
+    title: {
+      es: 'Desarrollo de Software con Claude Code',
+      en: 'Software Development with Claude Code',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-claude-code.pdf',
+  },
+  {
+    id: 'docker-pro',
+    title: {
+      es: 'Curso Profesional de Docker',
+      en: 'Professional Docker Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-docker.pdf',
+  },
+  {
+    id: 'kubernetes-pro',
+    title: {
+      es: 'Curso Profesional de Kubernetes',
+      en: 'Professional Kubernetes Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-kubernetes.pdf',
+  },
+  {
+    id: 'typescript-pro',
+    title: {
+      es: 'Curso Profesional de TypeScript',
+      en: 'Professional TypeScript Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-typescript.pdf',
+  },
+  {
+    id: 'react-pro',
+    title: {
+      es: 'Curso Profesional de React',
+      en: 'Professional React Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-react.pdf',
+  },
+  {
+    id: 'nodejs-pro',
+    title: {
+      es: 'Curso Profesional de Node.js',
+      en: 'Professional Node.js Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-nodejs.pdf',
+  },
+  {
+    id: 'langchain',
+    title: {
+      es: 'LangChain: Framework de IA para Desarrolladores',
+      en: 'LangChain: AI Framework for Developers',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-langchain.pdf',
+  },
+  {
+    id: 'ai-engineer-python',
+    title: {
+      es: 'Fundamentos de Ingeniero IA con Python',
+      en: 'AI Engineer Fundamentals with Python',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-ingeniero-ia-python.pdf',
+  },
+  {
+    id: 'openai-api',
+    title: {
+      es: 'Cómo Consumir la API de OpenAI',
+      en: 'Consuming the OpenAI API',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-openai-api.pdf',
+  },
+  {
+    id: 'prompt-engineering',
+    title: {
+      es: 'Curso de Ingeniería de Prompts',
+      en: 'Prompt Engineering Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-ingenieria-prompts.pdf',
+  },
+  {
+    id: 'ia-csharp-azure',
+    title: {
+      es: 'Apps de Inteligencia Artificial con C# y Azure',
+      en: 'AI Applications with C# and Azure',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-ia-csharp-azure.pdf',
+  },
+  {
+    id: 'mapa-ai-engineer',
+    title: {
+      es: 'Inauguración y Mapa del AI Engineer',
+      en: 'AI Engineer Roadmap & Foundations',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/mapa-ai-engineer.pdf',
+  },
+  {
+    id: 'vscode-copilot',
+    title: {
+      es: 'Visual Studio Code y GitHub Copilot',
+      en: 'Visual Studio Code & GitHub Copilot',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-vscode-copilot.pdf',
+  },
+  {
+    id: 'deploy-servidores',
+    title: {
+      es: 'Curso Profesional de Deploy en Servidores',
+      en: 'Professional Server Deployment Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-deploy-servidores.pdf',
+  },
+  {
+    id: 'fundamentos-aws',
+    title: {
+      es: 'Curso de Fundamentos de AWS',
+      en: 'AWS Fundamentals Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-fundamentos-aws.pdf',
+  },
+  {
+    id: 'fundamentos-azure',
+    title: {
+      es: 'Curso de Fundamentos de Azure',
+      en: 'Microsoft Azure Fundamentals Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-fundamentos-azure.pdf',
+  },
+  {
+    id: 'fin-semana-cloud',
+    title: {
+      es: 'Fin de Semana Cloud',
+      en: 'Cloud Architecture Weekend',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/fin-de-semana-cloud.pdf',
+  },
+  {
+    id: 'github-a-fondo',
+    title: {
+      es: 'Curso a Fondo de GitHub',
+      en: 'GitHub In-Depth Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-github-a-fondo.pdf',
+  },
+  {
+    id: 'git-pro',
+    title: {
+      es: 'Curso Profesional de Git',
+      en: 'Professional Git Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-git.pdf',
+  },
+  {
+    id: 'ai-skills-fest-2026',
+    title: {
+      es: 'Microsoft AI Skills Fest 2026',
+      en: 'Microsoft AI Skills Fest 2026',
+    },
+    issuer: 'Microsoft',
+    date: { es: 'Oct 2026', en: 'Oct 2026' },
+    category: 'ai',
+  },
+  {
+    id: 'intro-prog-ft',
+    title: {
+      es: 'Introducción a la Programación (30 h)',
+      en: 'Introduction to Programming (30 hrs)',
+    },
+    issuer: 'Fundación Telefónica Ecuador',
+    date: { es: 'Abr 2022', en: 'Apr 2022' },
+    category: 'dev',
   },
 ];
 
