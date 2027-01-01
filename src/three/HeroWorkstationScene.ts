@@ -467,7 +467,7 @@ export function createHeroWorkstationScene(
 
       // Subtle natural eye blink every ~4 seconds
       const blinkCycle = elapsed % 4.2;
-      const eyeScaleY = blinkCycle > 4.02 ? 0.14 : 1.15;
+      const eyeScaleY = blinkCycle > 4.04 ? 0.12 : 1.0;
       avatar.eyes.forEach((eye) => {
         eye.scale.y = eyeScaleY;
       });

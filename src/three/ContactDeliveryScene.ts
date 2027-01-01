@@ -116,11 +116,12 @@ export function createContactDeliveryScene(
       avatar.headGroup.rotation.x = smoothY * 0.18;
       avatar.group.position.y = 0.12 + Math.sin(elapsed * 1.6) * 0.025;
 
-      // Friendly subtle wave motion
-      avatar.rightArm.rotation.z = -0.35 + Math.sin(elapsed * 4.2) * 0.22;
+      // Subtle breathing motion in confident crossed-arm pose
+      avatar.leftArm.rotation.x = -0.88 + Math.sin(elapsed * 1.6) * 0.02;
+      avatar.rightArm.rotation.x = -0.82 + Math.sin(elapsed * 1.6) * 0.02;
 
       const blinkCycle = elapsed % 4.5;
-      const eyeScaleY = blinkCycle > 4.34 ? 0.14 : 1.15;
+      const eyeScaleY = blinkCycle > 4.35 ? 0.12 : 1.0;
       avatar.eyes.forEach((eye) => {
         eye.scale.y = eyeScaleY;
       });
