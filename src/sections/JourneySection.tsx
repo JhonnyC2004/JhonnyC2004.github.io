@@ -19,6 +19,18 @@ interface JourneySectionProps {
 
 type CertFilter = 'all' | 'bootcamps' | CertificateCategory;
 
+function FigmaMiniLogo() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+      <path d="M8.5 2h3.5v7H8.5a3.5 3.5 0 1 1 0-7Z" fill="#F24E1E" />
+      <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2Z" fill="#FF7262" />
+      <path d="M12 9h3.5a3.5 3.5 0 1 1 0 7H12V9Z" fill="#1ABCFE" />
+      <path d="M8.5 9H12v7H8.5a3.5 3.5 0 1 1 0-7Z" fill="#A259FF" />
+      <path d="M8.5 16H12v3.5a3.5 3.5 0 1 1-3.5-3.5Z" fill="#0ACF83" />
+    </svg>
+  );
+}
+
 function MicrosoftLogo({ size = 26 }: { size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" role="img" aria-label="Microsoft">
@@ -119,6 +131,21 @@ export function JourneySection({ locale }: JourneySectionProps) {
                   <li key={point}>{point}</li>
                 ))}
               </ul>
+
+              {exp.linkUrl && exp.linkLabel && (
+                <div style={{ marginTop: 18 }}>
+                  <a
+                    href={exp.linkUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="exp-action-pill"
+                  >
+                    <FigmaMiniLogo />
+                    <span>{exp.linkLabel[locale]}</span>
+                    <ExternalLink size={13} />
+                  </a>
+                </div>
+              )}
             </article>
           ))}
         </div>

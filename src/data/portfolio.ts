@@ -517,6 +517,12 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: 'Product Design, Flow Architecture & Usability',
     },
     location: 'Guayaquil, Ecuador',
+    linkUrl:
+      'https://www.figma.com/design/hejCp8SOPgz2GWiqigIvKA/Proyecto-UX-2?node-id=125-64&p=f&t=MWwvpaIGhwVtOiyD-0',
+    linkLabel: {
+      es: 'Ver prototipo en Figma',
+      en: 'View Figma prototype',
+    },
     highlights: {
       es: [
         'Diseño de aplicación móvil con arquitectura de acceso adaptable para dos roles: vecino y directiva/presidente.',
