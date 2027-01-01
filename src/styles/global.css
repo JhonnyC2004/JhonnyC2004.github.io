@@ -365,7 +365,7 @@ button {
   justify-content: space-between;
   pointer-events: none;
   overflow: hidden;
-  z-index: 4;
+  z-index: 10;
 }
 
 .notch-row--overlay-bottom {
@@ -402,24 +402,152 @@ button {
 }
 
 /* =========================================
-   Hero Section
+   Unified Sticky Intro Flow (Hero -> Hologram)
    ========================================= */
-.hero-section {
+.intro-flow-wrapper {
   position: relative;
-  min-height: 100vh;
-  padding-top: calc(var(--header-height) + 28px);
-  padding-bottom: 92px;
+  height: 440vh;
   background: var(--bg-cream);
-  display: flex;
-  align-items: center;
-  overflow: hidden;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+.intro-anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.intro-anchor--hero {
+  top: 0;
+}
+
+.intro-anchor--about {
+  top: 52%;
+}
+
+.intro-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-cream);
+}
+
+.intro-cobalt-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 40%, #0741c2 0%, #00237c 56%, #00154d 100%);
+  transform: translate3d(0, 100%, 0);
+  will-change: transform, border-radius;
+}
+
+.intro-canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.intro-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
   align-items: center;
-  gap: 24px;
+  padding-top: var(--header-height);
+  pointer-events: none;
+}
+
+.intro-hero-copy {
+  max-width: 550px;
+  pointer-events: auto;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.intro-hud-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-on-dark);
+  transition: opacity 0.16s linear;
+}
+
+.hud-leader-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hud-leader-group {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.hud-leader-group.is-visible {
+  opacity: 0.72;
+}
+
+.hud-card {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: rgba(0, 26, 92, 0.62);
+  border: 1px solid rgba(0, 184, 255, 0.45);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 32px rgba(0, 184, 255, 0.14), inset 0 0 18px rgba(0, 184, 255, 0.08);
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+}
+
+.hud-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Custom Desktop Interactive Cursor */
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(13, 51, 158, 0.55);
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0;
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.custom-cursor-ring.is-hovering {
+  width: 40px;
+  height: 40px;
+  border-color: var(--accent-orange);
+  background: rgba(255, 128, 0, 0.08);
+}
+
+.custom-cursor-ring.is-light {
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+.custom-cursor-ring.is-light.is-hovering {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 184, 255, 0.14);
 }
 
 .hero-copy {
@@ -561,18 +689,6 @@ button {
   grid-template-rows: 1fr auto;
   align-items: center;
   pointer-events: none;
-}
-
-.hud-card {
-  position: relative;
-  padding: 20px 22px;
-  border-radius: 18px;
-  background: rgba(0, 26, 92, 0.56);
-  border: 1px solid rgba(0, 184, 255, 0.45);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 0 32px rgba(0, 184, 255, 0.14), inset 0 0 18px rgba(0, 184, 255, 0.08);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: auto;
 }
 
 .hud-card::before {
@@ -751,10 +867,13 @@ button {
 }
 
 .skills-accent-fill {
-  width: 24%;
+  width: 100%;
   height: 100%;
-  background: var(--accent-orange);
+  background: linear-gradient(90deg, var(--accent-orange) 0%, #ffb347 100%);
   border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0.12);
+  will-change: transform;
 }
 
 .skill-row {
@@ -823,7 +942,7 @@ button {
 .journey-section {
   position: relative;
   background: var(--bg-sand);
-  padding: 104px 0 116px;
+  padding: 124px 0 128px;
 }
 
 .journey-bio {
@@ -1626,6 +1745,23 @@ button {
     min-height: 360px;
   }
 
+  .hud-leader-svg {
+    display: none;
+  }
+
+  .intro-flow-wrapper {
+    height: 360vh;
+  }
+
+  .intro-hero-overlay {
+    align-items: flex-start;
+    padding-top: calc(var(--header-height) + 18px);
+  }
+
+  .intro-hero-copy {
+    max-width: 100%;
+  }
+
   .about-hud-layer {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr auto;
@@ -1687,16 +1823,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .about-spacer {
-    height: auto;
-    min-height: 100vh;
-    padding: 90px 0;
-  }
-
-  .about-sticky {
-    position: relative;
-    height: auto;
-    min-height: 760px;
+  .custom-cursor-ring {
+    display: none;
   }
 
   .skill-grid {

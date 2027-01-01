@@ -4,9 +4,10 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { createContactDeliveryScene } from '../three/ContactDeliveryScene';
 import { createHeroWorkstationScene, type SceneController } from '../three/HeroWorkstationScene';
 import { createHologramScene } from '../three/HologramScene';
+import { createUnifiedIntroScene } from '../three/UnifiedIntroScene';
 
 interface ThreeStageProps {
-  variant: 'hero' | 'hologram' | 'contact';
+  variant: 'intro' | 'hero' | 'hologram' | 'contact';
   scrollProgressRef?: React.RefObject<number>;
   className?: string;
 }
@@ -49,7 +50,9 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     container.appendChild(renderer.domElement);
 
     let controller: SceneController;
-    if (variant === 'hero') {
+    if (variant === 'intro') {
+      controller = createUnifiedIntroScene(renderer, envMap);
+    } else if (variant === 'hero') {
       controller = createHeroWorkstationScene(renderer, envMap);
     } else if (variant === 'hologram') {
       controller = createHologramScene(renderer, envMap);

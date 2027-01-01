@@ -1,4 +1,5 @@
 import { CheckCircle2, GraduationCap } from 'lucide-react';
+import { SectionNotch } from '../components/SectionNotch';
 import { EDUCATION, EXPERIENCES, UI_COPY } from '../data/portfolio';
 import type { Locale } from '../types/portfolio';
 
@@ -11,6 +12,7 @@ export function JourneySection({ locale }: JourneySectionProps) {
 
   return (
     <section id="journey" className="journey-section">
+      <SectionNotch fill="#FAF5EB" position="top" />
       <div className="container">
         <h2 className="section-heading">{copy.title}</h2>
         <p className="journey-bio">{copy.bio}</p>
@@ -68,6 +70,7 @@ export function JourneySection({ locale }: JourneySectionProps) {
           </div>
         </div>
       </div>
+      <SectionNotch fill="#FAF5EB" position="bottom" />
     </section>
   );
 }
