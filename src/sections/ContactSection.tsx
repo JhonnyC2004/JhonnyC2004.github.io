@@ -36,33 +36,34 @@ export function ContactSection({ locale }: ContactSectionProps) {
     setStatusMessage('');
 
     try {
-      const endpoint = PROFILE.web3formsKey
-        ? 'https://api.web3forms.com/submit'
-        : PROFILE.formspreeEndpoint;
+      let res: Response;
+      if (PROFILE.web3formsKey) {
+        const formData = new FormData();
+        formData.append('access_key', PROFILE.web3formsKey);
+        formData.append('subject', `[Portfolio] ${reasonLabel} — ${name.trim()}`);
+        formData.append('from_name', name.trim());
+        formData.append('name', name.trim());
+        formData.append('email', email.trim());
+        formData.append('motivo', reasonLabel);
+        formData.append('message', message.trim());
 
-      const payload = PROFILE.web3formsKey
-        ? {
-            access_key: PROFILE.web3formsKey,
-            subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
-            from_name: name.trim(),
-            name: name.trim(),
-            email: email.trim(),
-            motivo: reasonLabel,
-            message: message.trim(),
-          }
-        : {
+        res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+      } else {
+        res = await fetch(PROFILE.formspreeEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
             name: name.trim(),
             email: email.trim(),
             motivo: reasonLabel,
             message: message.trim(),
             _subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
-          };
-
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
+          }),
+        });
+      }
 
       const data = (await res.json().catch(() => null)) as {
         success?: string | boolean;
