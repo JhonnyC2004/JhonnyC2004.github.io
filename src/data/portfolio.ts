@@ -457,6 +457,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: 'Full-Stack Developer · Alice Platform',
     },
     location: 'Guayaquil, Ecuador',
+    logo: 'ecuaconexion',
     highlights: {
       es: [
         'Evolución del ecosistema Alice: API Flask por capas (controllers, services, repository, models) y frontend en Angular 18 standalone.',

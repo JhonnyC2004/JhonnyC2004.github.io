@@ -72,7 +72,7 @@ export interface ExperienceItem {
   role: LocalizedText;
   location: string;
   highlights: LocalizedList;
-  logo?: 'microsoft' | 'ug';
+  logo?: 'ecuaconexion' | 'microsoft' | 'ug';
   linkUrl?: string;
   linkLabel?: LocalizedText;
 }

@@ -1055,6 +1055,12 @@ button {
   padding: 5px 6px;
 }
 
+.exp-brand-badge--ec {
+  width: 78px;
+  height: 50px;
+  padding: 6px 8px;
+}
+
 .exp-brand-badge--ms {
   width: 56px;
   height: 56px;

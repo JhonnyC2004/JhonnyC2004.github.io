@@ -132,6 +132,15 @@ export function JourneySection({ locale }: JourneySectionProps) {
             <article key={exp.id} className="timeline-card reveal-item">
               <div className="timeline-card-top">
                 <div className="timeline-org-wrap">
+                  {exp.logo === 'ecuaconexion' && (
+                    <span className="exp-brand-badge exp-brand-badge--ec" title="Ecuaconexión S.A.">
+                      <img
+                        src="./images/ecuaconexion-logo.png"
+                        alt="Ecuaconexión S.A."
+                        className="edu-logo-img"
+                      />
+                    </span>
+                  )}
                   {exp.logo === 'microsoft' && (
                     <button
                       type="button"
