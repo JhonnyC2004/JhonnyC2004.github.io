@@ -574,7 +574,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'it-ecuador',
-    organization: 'IT Ecuador',
+    organization: 'IT Ecuador · IKEA',
     period: { es: 'May – Oct 2022', en: 'May – Oct 2022' },
     engagement: { es: 'Pasantía profesional', en: 'Internship' },
     role: {
@@ -582,6 +582,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: 'Software Developer · Internship',
     },
     location: 'Guayaquil, Ecuador',
+    logo: 'ikea',
     highlights: {
       es: [
         'Integración en entornos reales de desarrollo en producción aplicando estándares de calidad de software.',

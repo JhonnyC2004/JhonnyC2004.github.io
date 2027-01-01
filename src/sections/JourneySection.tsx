@@ -160,6 +160,11 @@ export function JourneySection({ locale }: JourneySectionProps) {
                       <img src="./images/ug-logo.png" alt="Universidad de Guayaquil" className="edu-logo-img" />
                     </span>
                   )}
+                  {exp.logo === 'ikea' && (
+                    <span className="exp-brand-badge exp-brand-badge--ikea" title="IKEA · IT Ecuador">
+                      <img src="./images/ikea-logo.png" alt="IKEA" className="edu-logo-img" />
+                    </span>
+                  )}
                   <h4 className="timeline-org">{exp.organization}</h4>
                   {exp.current && <span className="status-pill-orange">{copy.currentBadge}</span>}
                 </div>

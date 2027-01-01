@@ -1061,6 +1061,14 @@ button {
   padding: 6px 8px;
 }
 
+.exp-brand-badge--ikea {
+  width: 76px;
+  height: 46px;
+  padding: 4px;
+  background: #ffda1a;
+  border-color: rgba(0, 81, 186, 0.22);
+}
+
 .exp-brand-badge--ms {
   width: 56px;
   height: 56px;
