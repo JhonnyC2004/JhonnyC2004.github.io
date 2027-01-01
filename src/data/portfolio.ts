@@ -17,8 +17,10 @@ export const PROFILE = {
   email: 'jhonnyc2004@outlook.com',
   githubUrl: 'https://github.com/JhonnyC2004',
   linkedinUrl: 'https://www.linkedin.com/in/jhonny-coello',
-  // Endpoint AJAX de FormSubmit directo a tu correo (sin registro; requiere confirmar 1 correo de activación en el primer envío)
-  formEndpoint: 'https://formsubmit.co/ajax/jhonnyc2004@outlook.com',
+  // Pega aquí tu Access Key gratuito de https://web3forms.com/ (sin crear cuenta)
+  web3formsKey: '',
+  // O alternativamente tu endpoint de https://formspree.io/ (ej. https://formspree.io/f/xxxxxxxx)
+  formspreeEndpoint: '',
   whatsappUrl:
     'https://wa.me/593967533006?text=Hola%20Jhonny%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo.',
   // CV PDFs reales en español e inglés (cambia automáticamente según el idioma activo)
@@ -119,7 +121,7 @@ export const UI_COPY: Record<
       sendingButton: string;
       directEmailButton: string;
       sentSuccess: string;
-      activationNotice: string;
+      notConfigured: string;
       sendError: string;
     };
     footer: {
@@ -238,8 +240,8 @@ export const UI_COPY: Record<
       sendingButton: 'ENVIANDO...',
       directEmailButton: 'WHATSAPP',
       sentSuccess: 'Mensaje enviado correctamente. Llegará directo a mi correo y te responderé muy pronto.',
-      activationNotice:
-        'Primer envío detectado: revisa jhonnyc2004@outlook.com (o Spam) y haz clic en «Activate Form» para activar los envíos automáticos.',
+      notConfigured:
+        'Falta conectar la clave gratuita de Web3Forms o el endpoint de Formspree en portfolio.ts. Mientras tanto puedes escribirme directo por WhatsApp.',
       sendError: 'No se pudo enviar en este momento. Intenta de nuevo en unos segundos o escríbeme por WhatsApp.',
     },
     footer: {
@@ -357,8 +359,8 @@ export const UI_COPY: Record<
       sendingButton: 'SENDING...',
       directEmailButton: 'WHATSAPP',
       sentSuccess: 'Message sent successfully. It went straight to my inbox and I will reply soon.',
-      activationNotice:
-        'First submission detected: check jhonnyc2004@outlook.com (or Spam) and click “Activate Form” to activate automatic delivery.',
+      notConfigured:
+        'Web3Forms access key or Formspree endpoint is not configured yet in portfolio.ts. You can reach me directly on WhatsApp meanwhile.',
       sendError: 'Could not send right now. Please try again in a moment or reach out via WhatsApp.',
     },
     footer: {

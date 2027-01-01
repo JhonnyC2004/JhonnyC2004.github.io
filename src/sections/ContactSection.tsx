@@ -26,32 +26,56 @@ export function ContactSection({ locale }: ContactSectionProps) {
     const reasonLabel =
       copy.reasonOptions.find((item) => item.value === reason)?.label ?? reason;
 
+    if (!PROFILE.web3formsKey && !PROFILE.formspreeEndpoint) {
+      setStatusTone('info');
+      setStatusMessage(copy.notConfigured);
+      return;
+    }
+
     setSending(true);
     setStatusMessage('');
 
     try {
-      const res = await fetch(PROFILE.formEndpoint, {
+      const endpoint = PROFILE.web3formsKey
+        ? 'https://api.web3forms.com/submit'
+        : PROFILE.formspreeEndpoint;
+
+      const payload = PROFILE.web3formsKey
+        ? {
+            access_key: PROFILE.web3formsKey,
+            subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
+            from_name: name.trim(),
+            name: name.trim(),
+            email: email.trim(),
+            motivo: reasonLabel,
+            message: message.trim(),
+          }
+        : {
+            name: name.trim(),
+            email: email.trim(),
+            motivo: reasonLabel,
+            message: message.trim(),
+            _subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
+          };
+
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          motivo: reasonLabel,
-          message: message.trim(),
-          _subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
-          _template: 'table',
-          _captcha: 'false',
-          _url: window.location.origin,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = (await res.json().catch(() => null)) as {
         success?: string | boolean;
+        ok?: boolean;
         message?: string;
       } | null;
 
-      const isSuccess = res.ok && (data?.success === true || data?.success === 'true');
-      const rawMsg = (data?.message ?? '').toLowerCase();
+      const isSuccess =
+        res.ok &&
+        (data?.success === true ||
+          data?.success === 'true' ||
+          data?.ok === true ||
+          !data);
 
       if (isSuccess) {
         setStatusTone('success');
@@ -59,9 +83,6 @@ export function ContactSection({ locale }: ContactSectionProps) {
         setName('');
         setEmail('');
         setMessage('');
-      } else if (rawMsg.includes('activat')) {
-        setStatusTone('info');
-        setStatusMessage(copy.activationNotice);
       } else {
         setStatusTone('error');
         setStatusMessage(data?.message ? `${copy.sendError} (${data.message})` : copy.sendError);

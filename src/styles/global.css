@@ -1882,6 +1882,17 @@ button {
   background: rgba(255, 255, 255, 0.14);
 }
 
+.form-field input:-webkit-autofill,
+.form-field input:-webkit-autofill:hover,
+.form-field input:-webkit-autofill:focus,
+.form-field textarea:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #0d2a78 inset;
+  box-shadow: 0 0 0 1000px #0d2a78 inset;
+  transition: background-color 5000s ease-in-out 0s;
+  caret-color: #ffffff;
+}
+
 .contact-form-actions {
   display: flex;
   flex-wrap: wrap;
