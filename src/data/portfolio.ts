@@ -21,8 +21,11 @@ export const PROFILE = {
   formspreeAction: '',
   // Reemplaza por tu número en formato internacional si deseas activar WhatsApp
   whatsappUrl: 'mailto:jhonnyc2004@outlook.com?subject=Contacto%20desde%20tu%20portfolio',
-  // Coloca tu PDF en public/Jhonny_Coello_CV.pdf y cambia a './Jhonny_Coello_CV.pdf' cuando quieras
-  cvUrl: './cv.html',
+  // CV PDFs reales en español e inglés (cambia automáticamente según el idioma activo)
+  cvUrls: {
+    es: './cv/Jhonny_Coello_CV_ES.pdf',
+    en: './cv/Jhonny_Coello_CV_EN.pdf',
+  } as Record<Locale, string>,
 };
 
 export const UI_COPY: Record<

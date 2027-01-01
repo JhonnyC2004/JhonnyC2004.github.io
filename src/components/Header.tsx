@@ -129,7 +129,7 @@ export function Header({
 
           <div className="header-actions">
             <a
-              href={PROFILE.cvUrl}
+              href={PROFILE.cvUrls[locale]}
               target="_blank"
               rel="noreferrer"
               className="pill-btn pill-btn--orange pill-btn--compact"
@@ -221,7 +221,7 @@ export function Header({
                 {locale === 'es' ? 'ENGLISH (EN)' : 'ESPAÑOL (ES)'}
               </button>
               <a
-                href={PROFILE.cvUrl}
+                href={PROFILE.cvUrls[locale]}
                 target="_blank"
                 rel="noreferrer"
                 className="pill-btn pill-btn--orange"

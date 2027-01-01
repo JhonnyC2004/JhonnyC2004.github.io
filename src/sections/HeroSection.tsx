@@ -61,7 +61,7 @@ export function HeroSection({ locale, onViewProjects }: HeroSectionProps) {
             </button>
 
             <a
-              href={PROFILE.cvUrl}
+              href={PROFILE.cvUrls[locale]}
               target="_blank"
               rel="noreferrer"
               className="pill-btn pill-btn--outline"
