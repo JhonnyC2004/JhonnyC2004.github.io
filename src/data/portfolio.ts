@@ -17,8 +17,8 @@ export const PROFILE = {
   email: 'jhonnyc2004@outlook.com',
   githubUrl: 'https://github.com/JhonnyC2004',
   linkedinUrl: 'https://www.linkedin.com/in/jhonny-coello',
-  // Pega aquí tu Access Key gratuito de https://web3forms.com/ (sin crear cuenta)
-  web3formsKey: '',
+  // Access Key público de Web3Forms vinculado a jhonnyc2004@outlook.com
+  web3formsKey: '682cee7c-389e-46aa-8cb8-a300b2c69bbc',
   // O alternativamente tu endpoint de https://formspree.io/ (ej. https://formspree.io/f/xxxxxxxx)
   formspreeEndpoint: '',
   whatsappUrl:
