@@ -19,8 +19,8 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/jhonny-coello',
   // Reemplaza por tu enlace real de Formspree (ej. https://formspree.io/f/tu_id)
   formspreeAction: '',
-  // Reemplaza por tu número en formato internacional si deseas activar WhatsApp
-  whatsappUrl: 'mailto:jhonnyc2004@outlook.com?subject=Contacto%20desde%20tu%20portfolio',
+  whatsappUrl:
+    'https://wa.me/593967533006?text=Hola%20Jhonny%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo.',
   // CV PDFs reales en español e inglés (cambia automáticamente según el idioma activo)
   cvUrls: {
     es: './cv/Jhonny_Coello_CV_ES.pdf',
@@ -73,6 +73,7 @@ export const UI_COPY: Record<
       experienceTitle: string;
       currentBadge: string;
       educationTitle: string;
+      languagesBadge: string;
       certificatesTitle: string;
       certificatesSubtitle: string;
       filterAll: string;
@@ -179,6 +180,7 @@ export const UI_COPY: Record<
       experienceTitle: 'Experiencia y Proyectos',
       currentBadge: 'ACTUAL',
       educationTitle: 'Educación',
+      languagesBadge: 'Idiomas · Español (Nativo) · Inglés (Avanzado)',
       certificatesTitle: 'Certificados y Bootcamps',
       certificatesSubtitle:
         'Formación continua en Ingeniería de IA, agentes, Cloud (AWS / Azure), DevOps y desarrollo full-stack.',
@@ -227,7 +229,7 @@ export const UI_COPY: Record<
       formMessage: 'MENSAJE',
       formMessagePlaceholder: 'Cuéntame brevemente qué tienes en mente...',
       sendButton: 'ENVIAR MENSAJE',
-      directEmailButton: 'EMAIL DIRECTO',
+      directEmailButton: 'WHATSAPP',
       sentSuccess: 'Mensaje enviado correctamente. Te responderé muy pronto.',
       mailtoOpened: 'Abrí tu cliente de correo con el mensaje listo para enviar.',
     },
@@ -293,6 +295,7 @@ export const UI_COPY: Record<
       experienceTitle: 'Experience & Work',
       currentBadge: 'CURRENT',
       educationTitle: 'Education',
+      languagesBadge: 'Languages · Spanish (Native) · English (Advanced)',
       certificatesTitle: 'Certifications & Bootcamps',
       certificatesSubtitle:
         'Continuous training across AI Engineering, agentic workflows, Cloud (AWS / Azure), DevOps, and full-stack development.',
@@ -341,7 +344,7 @@ export const UI_COPY: Record<
       formMessage: 'MESSAGE',
       formMessagePlaceholder: 'Tell me briefly what you have in mind...',
       sendButton: 'SEND MESSAGE',
-      directEmailButton: 'DIRECT EMAIL',
+      directEmailButton: 'WHATSAPP',
       sentSuccess: 'Message sent successfully. I will get back to you soon.',
       mailtoOpened: 'Opened your mail client with your message ready to send.',
     },
@@ -486,6 +489,92 @@ export const EXPERIENCES: ExperienceItem[] = [
       ],
     },
   },
+  {
+    id: 'aws-ug-bootcamp',
+    organization: 'Universidad de Guayaquil · AWS Cloud Bootcamp',
+    period: { es: 'Nov 2026', en: 'Nov 2026' },
+    engagement: { es: 'Arquitectura Cloud', en: 'Cloud Architecture' },
+    role: {
+      es: 'Arquitectura Cloud e Infraestructura Serverless',
+      en: 'Cloud Architecture & Serverless Infrastructure',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Diseño y despliegue de APIs REST (GET/POST, CORS y Amazon API Gateway) con arquitecturas Serverless en AWS Lambda (Python + Boto3) y DynamoDB.',
+        'Contenerización de aplicaciones con Docker, publicación de imágenes en Amazon ECR y despliegue automatizado en Elastic Beanstalk.',
+      ],
+      en: [
+        'Designed and deployed REST APIs (GET/POST, CORS, Amazon API Gateway) and Serverless AWS Lambda functions in Python (Boto3) backed by DynamoDB.',
+        'Containerized applications with Docker, published images to Amazon ECR, and automated production deployments on Elastic Beanstalk.',
+      ],
+    },
+  },
+  {
+    id: 'microsoft-agents-league',
+    organization: 'Microsoft Agents League Hackathon',
+    period: { es: 'Sep 2026', en: 'Sep 2026' },
+    engagement: { es: 'Participación e Innovación', en: 'Hackathon & Innovation' },
+    role: {
+      es: 'Arquitectura de Agente Académico de IA',
+      en: 'Academic AI Agent Architecture',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Diseño, arquitectura y propuesta técnica de un agente de IA académico inteligente para la orientación universitaria.',
+        'Implementación de flujos conversacionales automatizados y validación de competencias en Microsoft AI Skills Fest (2026).',
+      ],
+      en: [
+        'Designed, architected, and proposed an intelligent academic AI agent for university student guidance.',
+        'Implemented automated conversational workflows and validated advanced AI skills through Microsoft AI Skills Fest (2026).',
+      ],
+    },
+  },
+  {
+    id: 'comuna-plus',
+    organization: 'Comuna+ · Gestión de Comités Barriales',
+    period: { es: 'Jun 2026', en: 'Jun 2026' },
+    engagement: { es: 'Producto Mobile & UX/UI', en: 'Mobile Product & UX/UI' },
+    role: {
+      es: 'Diseño de Producto, Arquitectura de Flujos y Usabilidad',
+      en: 'Product Design, Flow Architecture & Usability',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Diseño de aplicación móvil con arquitectura de acceso adaptable para dos roles: vecino y directiva/presidente.',
+        'Sistema de diseño, inventario completo de pantallas y mockups de alta fidelidad en Figma.',
+        'Evaluación heurística con Heurio y planificación de pruebas de usabilidad con Maze y cuestionario UEQ.',
+      ],
+      en: [
+        'Designed a mobile neighborhood committee platform with an adaptable dual-role login architecture (resident and board member/president).',
+        'Built a cohesive design system, full screen inventory, and high-fidelity Figma prototypes.',
+        'Conducted heuristic evaluations with Heurio and structured usability testing with Maze and the UEQ framework.',
+      ],
+    },
+  },
+  {
+    id: 'it-ecuador',
+    organization: 'IT Ecuador',
+    period: { es: 'May – Oct 2022', en: 'May – Oct 2022' },
+    engagement: { es: 'Pasantía profesional', en: 'Internship' },
+    role: {
+      es: 'Desarrollador de Software · Pasantía',
+      en: 'Software Developer · Internship',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Integración en entornos reales de desarrollo en producción aplicando estándares de calidad de software.',
+        'Control de versiones colaborativo con Git y optimización de flujos de código en equipo.',
+      ],
+      en: [
+        'Integrated into production development environments applying software quality standards.',
+        'Managed collaborative version control with Git and streamlined team code workflows.',
+      ],
+    },
+  },
 ];
 
 export const EDUCATION: EducationItem[] = [
@@ -500,6 +589,28 @@ export const EDUCATION: EducationItem[] = [
     location: 'Guayaquil, Ecuador',
     status: { es: 'En curso', en: 'In progress' },
     completed: false,
+    highlight: {
+      es: 'Miembro de Proyecto Células de Alto Rendimiento',
+      en: 'Member of the High-Performance Cells Project',
+    },
+    logo: 'ug',
+  },
+  {
+    id: 'franciscano-salitre',
+    degree: {
+      es: 'Bachiller en Contabilidad',
+      en: 'High School Diploma in Accounting',
+    },
+    institution: 'Unidad Educativa Franciscano Salitre',
+    period: { es: '2016 – 2022', en: '2016 – 2022' },
+    location: 'Guayaquil, Ecuador',
+    status: { es: 'Finalizado', en: 'Completed' },
+    completed: true,
+    highlight: {
+      es: 'Estructuración, depuración y análisis de datos financieros mediante Excel avanzado y ERPs para toma de decisiones.',
+      en: 'Financial data structuring, auditing, and reporting with advanced Excel and ERP systems for decision-making.',
+    },
+    logo: 'school',
   },
 ];
 

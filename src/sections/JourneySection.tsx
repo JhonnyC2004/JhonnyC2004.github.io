@@ -1,4 +1,13 @@
-import { Award, CheckCircle2, ChevronDown, ChevronUp, ExternalLink, GraduationCap } from 'lucide-react';
+import {
+  Award,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Globe,
+  GraduationCap,
+  Landmark,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { SectionNotch } from '../components/SectionNotch';
 import { CERTIFICATES, EDUCATION, EXPERIENCES, UI_COPY } from '../data/portfolio';
@@ -90,12 +99,26 @@ export function JourneySection({ locale }: JourneySectionProps) {
         </div>
 
         <div id="education" style={{ scrollMarginTop: '110px' }}>
-          <h3 className="subsection-title">{copy.educationTitle}</h3>
+          <div className="certs-header" style={{ marginBottom: 22 }}>
+            <h3 className="subsection-title" style={{ marginBottom: 0 }}>
+              {copy.educationTitle}
+            </h3>
+            <span className="date-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Globe size={13} />
+              <span>{copy.languagesBadge}</span>
+            </span>
+          </div>
           <div style={{ display: 'grid', gap: 20, marginBottom: 56 }}>
             {EDUCATION.map((edu) => (
               <article key={edu.id} className="timeline-card edu-card reveal-item">
                 <div className="edu-card-layout">
-                  <UniversidadGuayaquilCrest />
+                  {edu.logo === 'ug' ? (
+                    <UniversidadGuayaquilCrest />
+                  ) : (
+                    <div className="edu-logo-badge edu-logo-badge--school" aria-hidden="true">
+                      <Landmark size={34} color="#0D339E" />
+                    </div>
+                  )}
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="timeline-card-top">
                       <div className="timeline-org-wrap">
@@ -104,10 +127,23 @@ export function JourneySection({ locale }: JourneySectionProps) {
                       <span className="date-pill">{edu.period[locale]}</span>
                     </div>
 
-                    <div className="timeline-meta" style={{ marginBottom: 16 }}>
+                    <div className="timeline-meta" style={{ marginBottom: edu.highlight ? 10 : 16 }}>
                       <span className="timeline-role">{edu.institution}</span>
                       <span className="timeline-location">· {edu.location}</span>
                     </div>
+
+                    {edu.highlight && (
+                      <p
+                        style={{
+                          margin: '0 0 16px',
+                          fontSize: '14.5px',
+                          lineHeight: 1.5,
+                          color: 'var(--ink-muted)',
+                        }}
+                      >
+                        {edu.highlight[locale]}
+                      </p>
+                    )}
 
                     <span className="education-status-badge">
                       {edu.completed ? <CheckCircle2 size={14} /> : <GraduationCap size={14} />}

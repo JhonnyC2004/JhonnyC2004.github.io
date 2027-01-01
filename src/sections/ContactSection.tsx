@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Send } from 'lucide-react';
+import { Github, Linkedin, Mail, MessageCircle, Send } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { SectionNotch } from '../components/SectionNotch';
 import { ThreeStage } from '../components/ThreeStage';
@@ -103,6 +103,16 @@ export function ContactSection({ locale }: ContactSectionProps) {
               >
                 <Linkedin size={19} />
               </a>
+              <a
+                href={PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="social-circle-btn"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+              >
+                <MessageCircle size={19} />
+              </a>
             </div>
 
             <form className="contact-form-panel" onSubmit={handleSubmit}>
@@ -165,8 +175,13 @@ export function ContactSection({ locale }: ContactSectionProps) {
                   <span>{copy.sendButton}</span>
                 </button>
 
-                <a href={`mailto:${PROFILE.email}`} className="pill-btn pill-btn--outline-light">
-                  <Mail size={14} />
+                <a
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pill-btn pill-btn--outline-light"
+                >
+                  <MessageCircle size={14} />
                   <span>{copy.directEmailButton}</span>
                 </a>
               </div>

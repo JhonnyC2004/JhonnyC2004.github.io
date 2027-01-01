@@ -82,6 +82,8 @@ export interface EducationItem {
   location: string;
   status: LocalizedText;
   completed?: boolean;
+  highlight?: LocalizedText;
+  logo?: 'ug' | 'school';
 }
 
 export type CertificateCategory = 'ai' | 'cloud' | 'dev';
