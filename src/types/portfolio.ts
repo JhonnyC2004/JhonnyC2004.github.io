@@ -84,6 +84,18 @@ export interface EducationItem {
   completed?: boolean;
 }
 
+export type CertificateCategory = 'ai' | 'cloud' | 'dev';
+
+export interface CertificateItem {
+  id: string;
+  title: LocalizedText;
+  issuer: string;
+  date: LocalizedText;
+  category: CertificateCategory;
+  isBootcamp?: boolean;
+  pdfUrl?: string;
+}
+
 export interface ProjectMetric {
   value: LocalizedText;
   label: LocalizedText;

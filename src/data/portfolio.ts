@@ -1,4 +1,5 @@
 import type {
+  CertificateItem,
   EducationItem,
   ExperienceItem,
   Locale,
@@ -69,6 +70,17 @@ export const UI_COPY: Record<
       experienceTitle: string;
       currentBadge: string;
       educationTitle: string;
+      certificatesTitle: string;
+      certificatesSubtitle: string;
+      filterAll: string;
+      filterBootcamps: string;
+      filterAi: string;
+      filterCloud: string;
+      filterDev: string;
+      viewPdf: string;
+      verifiedBadge: string;
+      showAllCerts: string;
+      showLessCerts: string;
     };
     projects: {
       badge: string;
@@ -164,6 +176,18 @@ export const UI_COPY: Record<
       experienceTitle: 'Experiencia y Proyectos',
       currentBadge: 'ACTUAL',
       educationTitle: 'Educación',
+      certificatesTitle: 'Certificados y Bootcamps',
+      certificatesSubtitle:
+        'Formación continua en Ingeniería de IA, agentes, Cloud (AWS / Azure), DevOps y desarrollo full-stack.',
+      filterAll: 'Todos',
+      filterBootcamps: 'Bootcamps',
+      filterAi: 'IA & Agentes',
+      filterCloud: 'Cloud & DevOps',
+      filterDev: 'Desarrollo & Git',
+      viewPdf: 'Ver PDF',
+      verifiedBadge: 'Acreditado',
+      showAllCerts: 'Ver los 27 certificados',
+      showLessCerts: 'Mostrar destacados',
     },
     projects: {
       badge: 'SELECCIONADOS',
@@ -266,6 +290,18 @@ export const UI_COPY: Record<
       experienceTitle: 'Experience & Work',
       currentBadge: 'CURRENT',
       educationTitle: 'Education',
+      certificatesTitle: 'Certifications & Bootcamps',
+      certificatesSubtitle:
+        'Continuous training across AI Engineering, agentic workflows, Cloud (AWS / Azure), DevOps, and full-stack development.',
+      filterAll: 'All',
+      filterBootcamps: 'Bootcamps',
+      filterAi: 'AI & Agents',
+      filterCloud: 'Cloud & DevOps',
+      filterDev: 'Development & Git',
+      viewPdf: 'View PDF',
+      verifiedBadge: 'Verified',
+      showAllCerts: 'Show all 27 certificates',
+      showLessCerts: 'Show highlights',
     },
     projects: {
       badge: 'SELECTED',
@@ -453,14 +489,318 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'ug',
     degree: {
-      es: 'Ingeniería de Software · Desarrollo de Aplicaciones Web',
-      en: 'Software Engineering · Web Application Development',
+      es: 'Ingeniería de Software',
+      en: 'Software Engineering',
     },
     institution: 'Universidad de Guayaquil',
-    period: { es: '2022 – 2026', en: '2022 – 2026' },
+    period: { es: '2023 – 2028', en: '2023 – 2028' },
     location: 'Guayaquil, Ecuador',
-    status: { es: 'En curso · Etapa final', en: 'In progress · Final stage' },
+    status: { es: 'En curso', en: 'In progress' },
     completed: false,
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'agentes-ia-mouredev',
+    title: {
+      es: 'Desarrollo con IA: Programa con Agentes',
+      en: 'AI Development: Building with Agents',
+    },
+    issuer: 'MoureDev · BIG school',
+    date: { es: 'Dic 2026', en: 'Dec 2026' },
+    category: 'ai',
+    isBootcamp: true,
+    pdfUrl: './certificates/desarrollo-agentes-ia-mouredev.pdf',
+  },
+  {
+    id: 'bootcamp-aws-ai',
+    title: {
+      es: 'Bootcamp de AWS AI Practitioner',
+      en: 'AWS AI Practitioner Bootcamp',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-aws-ai-practitioner.pdf',
+  },
+  {
+    id: 'bootcamp-devops',
+    title: {
+      es: 'Bootcamp de DevOps (+34 h)',
+      en: 'DevOps Bootcamp (34+ hrs)',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-devops.pdf',
+  },
+  {
+    id: 'bootcamp-agentes-kiro',
+    title: {
+      es: 'Bootcamp Desarrollo basado en Agentes con Kiro',
+      en: 'Agent-Driven Software Development Bootcamp with Kiro',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-agentes-kiro.pdf',
+  },
+  {
+    id: 'bootcamp-aws-fundamentos',
+    title: {
+      es: 'Bootcamp de Fundamentos de AWS',
+      en: 'AWS Fundamentals Bootcamp',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-fundamentos-aws.pdf',
+  },
+  {
+    id: 'bootcamp-sc-900',
+    title: {
+      es: 'Bootcamp SC-900 · Seguridad y Cumplimiento Cloud',
+      en: 'SC-900 Bootcamp · Cloud Security & Compliance',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    isBootcamp: true,
+    pdfUrl: './certificates/bootcamp-sc-900.pdf',
+  },
+  {
+    id: 'claude-code',
+    title: {
+      es: 'Desarrollo de Software con Claude Code',
+      en: 'Software Development with Claude Code',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-claude-code.pdf',
+  },
+  {
+    id: 'docker-pro',
+    title: {
+      es: 'Curso Profesional de Docker',
+      en: 'Professional Docker Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-docker.pdf',
+  },
+  {
+    id: 'kubernetes-pro',
+    title: {
+      es: 'Curso Profesional de Kubernetes',
+      en: 'Professional Kubernetes Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-kubernetes.pdf',
+  },
+  {
+    id: 'typescript-pro',
+    title: {
+      es: 'Curso Profesional de TypeScript',
+      en: 'Professional TypeScript Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-typescript.pdf',
+  },
+  {
+    id: 'react-pro',
+    title: {
+      es: 'Curso Profesional de React',
+      en: 'Professional React Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-react.pdf',
+  },
+  {
+    id: 'nodejs-pro',
+    title: {
+      es: 'Curso Profesional de Node.js',
+      en: 'Professional Node.js Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-nodejs.pdf',
+  },
+  {
+    id: 'langchain',
+    title: {
+      es: 'LangChain: Framework de IA para Desarrolladores',
+      en: 'LangChain: AI Framework for Developers',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-langchain.pdf',
+  },
+  {
+    id: 'ai-engineer-python',
+    title: {
+      es: 'Fundamentos de Ingeniero IA con Python',
+      en: 'AI Engineer Fundamentals with Python',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-ingeniero-ia-python.pdf',
+  },
+  {
+    id: 'openai-api',
+    title: {
+      es: 'Cómo Consumir la API de OpenAI',
+      en: 'Consuming the OpenAI API',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-openai-api.pdf',
+  },
+  {
+    id: 'prompt-engineering',
+    title: {
+      es: 'Curso de Ingeniería de Prompts',
+      en: 'Prompt Engineering Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-ingenieria-prompts.pdf',
+  },
+  {
+    id: 'ia-csharp-azure',
+    title: {
+      es: 'Apps de Inteligencia Artificial con C# y Azure',
+      en: 'AI Applications with C# and Azure',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/curso-ia-csharp-azure.pdf',
+  },
+  {
+    id: 'mapa-ai-engineer',
+    title: {
+      es: 'Inauguración y Mapa del AI Engineer',
+      en: 'AI Engineer Roadmap & Foundations',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'ai',
+    pdfUrl: './certificates/mapa-ai-engineer.pdf',
+  },
+  {
+    id: 'vscode-copilot',
+    title: {
+      es: 'Visual Studio Code y GitHub Copilot',
+      en: 'Visual Studio Code & GitHub Copilot',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-vscode-copilot.pdf',
+  },
+  {
+    id: 'deploy-servidores',
+    title: {
+      es: 'Curso Profesional de Deploy en Servidores',
+      en: 'Professional Server Deployment Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-deploy-servidores.pdf',
+  },
+  {
+    id: 'fundamentos-aws',
+    title: {
+      es: 'Curso de Fundamentos de AWS',
+      en: 'AWS Fundamentals Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-fundamentos-aws.pdf',
+  },
+  {
+    id: 'fundamentos-azure',
+    title: {
+      es: 'Curso de Fundamentos de Azure',
+      en: 'Microsoft Azure Fundamentals Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/curso-fundamentos-azure.pdf',
+  },
+  {
+    id: 'fin-semana-cloud',
+    title: {
+      es: 'Fin de Semana Cloud',
+      en: 'Cloud Architecture Weekend',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'cloud',
+    pdfUrl: './certificates/fin-de-semana-cloud.pdf',
+  },
+  {
+    id: 'github-a-fondo',
+    title: {
+      es: 'Curso a Fondo de GitHub',
+      en: 'GitHub In-Depth Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-github-a-fondo.pdf',
+  },
+  {
+    id: 'git-pro',
+    title: {
+      es: 'Curso Profesional de Git',
+      en: 'Professional Git Course',
+    },
+    issuer: 'Código Facilito',
+    date: { es: 'Nov 2026', en: 'Nov 2026' },
+    category: 'dev',
+    pdfUrl: './certificates/curso-git.pdf',
+  },
+  {
+    id: 'ai-skills-fest-2026',
+    title: {
+      es: 'Microsoft AI Skills Fest 2026',
+      en: 'Microsoft AI Skills Fest 2026',
+    },
+    issuer: 'Microsoft',
+    date: { es: 'Oct 2026', en: 'Oct 2026' },
+    category: 'ai',
+  },
+  {
+    id: 'intro-prog-ft',
+    title: {
+      es: 'Introducción a la Programación (30 h)',
+      en: 'Introduction to Programming (30 hrs)',
+    },
+    issuer: 'Fundación Telefónica Ecuador',
+    date: { es: 'Abr 2022', en: 'Apr 2022' },
+    category: 'dev',
   },
 ];
 
