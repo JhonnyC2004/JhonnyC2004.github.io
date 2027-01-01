@@ -1036,6 +1036,25 @@ button {
   letter-spacing: -0.02em;
 }
 
+.exp-brand-badge {
+  width: 42px;
+  height: 42px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(30, 32, 34, 0.09);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.exp-brand-badge--ug {
+  width: 50px;
+  padding: 5px 6px;
+}
+
 .status-pill-orange {
   display: inline-flex;
   align-items: center;
@@ -1308,6 +1327,9 @@ button {
 }
 
 .cert-issuer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-muted);

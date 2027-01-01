@@ -19,6 +19,17 @@ interface JourneySectionProps {
 
 type CertFilter = 'all' | 'bootcamps' | CertificateCategory;
 
+function MicrosoftLogo({ size = 26 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" role="img" aria-label="Microsoft">
+      <rect x="2" y="2" width="9.2" height="9.2" fill="#F25022" />
+      <rect x="12.8" y="2" width="9.2" height="9.2" fill="#7FBA00" />
+      <rect x="2" y="12.8" width="9.2" height="9.2" fill="#00A4EF" />
+      <rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#FFB900" />
+    </svg>
+  );
+}
+
 function UniversidadGuayaquilCrest() {
   return (
     <div className="edu-logo-badge" title="Universidad de Guayaquil">
@@ -77,6 +88,16 @@ export function JourneySection({ locale }: JourneySectionProps) {
             <article key={exp.id} className="timeline-card reveal-item">
               <div className="timeline-card-top">
                 <div className="timeline-org-wrap">
+                  {exp.logo === 'microsoft' && (
+                    <span className="exp-brand-badge" title="Microsoft">
+                      <MicrosoftLogo size={24} />
+                    </span>
+                  )}
+                  {exp.logo === 'ug' && (
+                    <span className="exp-brand-badge exp-brand-badge--ug" title="Universidad de Guayaquil">
+                      <img src="./images/ug-logo.png" alt="Universidad de Guayaquil" className="edu-logo-img" />
+                    </span>
+                  )}
                   <h4 className="timeline-org">{exp.organization}</h4>
                   {exp.current && <span className="status-pill-orange">{copy.currentBadge}</span>}
                 </div>
@@ -202,7 +223,10 @@ export function JourneySection({ locale }: JourneySectionProps) {
                   <h4 className="cert-title">{cert.title[locale]}</h4>
 
                   <div className="cert-card-bottom">
-                    <span className="cert-issuer">{cert.issuer}</span>
+                    <span className="cert-issuer">
+                      {cert.issuer === 'Microsoft' && <MicrosoftLogo size={15} />}
+                      <span>{cert.issuer}</span>
+                    </span>
                     {cert.pdfUrl ? (
                       <a
                         href={cert.pdfUrl}

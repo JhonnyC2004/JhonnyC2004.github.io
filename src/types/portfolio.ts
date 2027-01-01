@@ -72,6 +72,7 @@ export interface ExperienceItem {
   role: LocalizedText;
   location: string;
   highlights: LocalizedList;
+  logo?: 'microsoft' | 'ug';
 }
 
 export interface EducationItem {

@@ -464,32 +464,6 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
   },
   {
-    id: 'independent',
-    organization: 'Desarrollo Independiente & Open Source',
-    current: true,
-    period: { es: '2023 – Presente', en: '2023 – Present' },
-    engagement: { es: 'Productos propios', en: 'Independent engineering' },
-    role: {
-      es: 'Arquitecto & Desarrollador Full-Stack',
-      en: 'Full-Stack Architect & Developer',
-    },
-    location: 'Guayaquil, Ecuador',
-    highlights: {
-      es: [
-        'Diseño de productos end-to-end como SoundVault (PWA de streaming autorizado y offline-first) y FlowDesk (productividad en Angular).',
-        'Definición explícita de arquitectura mediante ADRs, especificaciones UX, contratos OpenAPI y separación estricta de dominios.',
-        'Implementación de seguridad práctica: CSRF, límites de carga, máquinas de estado auditadas y pruebas unitarias/integración/E2E.',
-        'Construcción de interfaces enfocadas en legibilidad, rendimiento fluido y mantenimiento sostenible a largo plazo.',
-      ],
-      en: [
-        'Designing end-to-end products such as SoundVault (authorized offline-first media PWA) and FlowDesk (developer productivity in Angular).',
-        'Authoring explicit technical architecture through ADRs, UX specifications, OpenAPI contracts, and strict domain boundaries.',
-        'Implementing pragmatic security: CSRF protection, upload bounds, audited state machines, and unit/integration/E2E test suites.',
-        'Crafting interfaces focused on readability, smooth performance, and long-term maintainability.',
-      ],
-    },
-  },
-  {
     id: 'aws-ug-bootcamp',
     organization: 'Universidad de Guayaquil · AWS Cloud Bootcamp',
     period: { es: 'Nov 2026', en: 'Nov 2026' },
@@ -499,6 +473,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: 'Cloud Architecture & Serverless Infrastructure',
     },
     location: 'Guayaquil, Ecuador',
+    logo: 'ug',
     highlights: {
       es: [
         'Diseño y despliegue de APIs REST (GET/POST, CORS y Amazon API Gateway) con arquitecturas Serverless en AWS Lambda (Python + Boto3) y DynamoDB.',
@@ -520,6 +495,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: 'Academic AI Agent Architecture',
     },
     location: 'Guayaquil, Ecuador',
+    logo: 'microsoft',
     highlights: {
       es: [
         'Diseño, arquitectura y propuesta técnica de un agente de IA académico inteligente para la orientación universitaria.',
@@ -551,6 +527,32 @@ export const EXPERIENCES: ExperienceItem[] = [
         'Designed a mobile neighborhood committee platform with an adaptable dual-role login architecture (resident and board member/president).',
         'Built a cohesive design system, full screen inventory, and high-fidelity Figma prototypes.',
         'Conducted heuristic evaluations with Heurio and structured usability testing with Maze and the UEQ framework.',
+      ],
+    },
+  },
+  {
+    id: 'independent',
+    organization: 'Desarrollo Independiente & Open Source',
+    current: true,
+    period: { es: '2023 – Presente', en: '2023 – Present' },
+    engagement: { es: 'Productos propios', en: 'Independent engineering' },
+    role: {
+      es: 'Arquitecto & Desarrollador Full-Stack',
+      en: 'Full-Stack Architect & Developer',
+    },
+    location: 'Guayaquil, Ecuador',
+    highlights: {
+      es: [
+        'Diseño de productos end-to-end como SoundVault (PWA de streaming autorizado y offline-first) y FlowDesk (productividad en Angular).',
+        'Definición explícita de arquitectura mediante ADRs, especificaciones UX, contratos OpenAPI y separación estricta de dominios.',
+        'Implementación de seguridad práctica: CSRF, límites de carga, máquinas de estado auditadas y pruebas unitarias/integración/E2E.',
+        'Construcción de interfaces enfocadas en legibilidad, rendimiento fluido y mantenimiento sostenible a largo plazo.',
+      ],
+      en: [
+        'Designing end-to-end products such as SoundVault (authorized offline-first media PWA) and FlowDesk (developer productivity in Angular).',
+        'Authoring explicit technical architecture through ADRs, UX specifications, OpenAPI contracts, and strict domain boundaries.',
+        'Implementing pragmatic security: CSRF protection, upload bounds, audited state machines, and unit/integration/E2E test suites.',
+        'Crafting interfaces focused on readability, smooth performance, and long-term maintainability.',
       ],
     },
   },
