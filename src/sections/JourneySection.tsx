@@ -12,59 +12,12 @@ type CertFilter = 'all' | 'bootcamps' | CertificateCategory;
 
 function UniversidadGuayaquilCrest() {
   return (
-    <div className="edu-logo-badge" title="Universidad de Guayaquil" aria-label="Logo Universidad de Guayaquil">
-      <svg viewBox="0 0 64 64" width="54" height="54" fill="none" role="img" aria-hidden="true">
-        {/* Official UG institutional colors: Deep Navy #183E6F, Process Sky Blue #16B8DD, Gold #D9A441 */}
-        <path
-          d="M11 8h42v25c0 13.8-9.2 21.8-21 26.2C20.2 54.8 11 46.8 11 33V8Z"
-          fill="#183E6F"
-          stroke="#D9A441"
-          strokeWidth="2.4"
-        />
-        <path
-          d="M15 12h34v20.5c0 10.8-6.9 17.5-17 21.4-10.1-3.9-17-10.6-17-21.4V12Z"
-          fill="#183E6F"
-          stroke="#16B8DD"
-          strokeWidth="1.2"
-          strokeOpacity="0.65"
-        />
-        {/* Diagonal sky-blue institutional sash */}
-        <path d="M15 12h34v9H15z" fill="#16B8DD" fillOpacity="0.22" />
-        {/* Torch / knowledge spark */}
-        <path d="M32 14.5c2 2.1 2.2 4.3 0 6.2-2.2-1.9-2-4.1 0-6.2Z" fill="#D9A441" />
-        {/* Bold UG Monogram */}
-        <text
-          x="32"
-          y="37.5"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontFamily="Georgia, serif"
-          fontSize="18.5"
-          fontWeight="700"
-          letterSpacing="0.5"
-        >
-          UG
-        </text>
-        {/* Open book line & foundation year 1867 */}
-        <path
-          d="M21 43.5c3.8-1.4 7.5-1.1 11 .8 3.5-1.9 7.2-2.2 11-.8"
-          stroke="#16B8DD"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <text
-          x="32"
-          y="50.5"
-          textAnchor="middle"
-          fill="#D9A441"
-          fontFamily="monospace"
-          fontSize="7.2"
-          fontWeight="700"
-          letterSpacing="0.8"
-        >
-          1867
-        </text>
-      </svg>
+    <div className="edu-logo-badge" title="Universidad de Guayaquil">
+      <img
+        src="./images/ug-logo.png"
+        alt="Universidad de Guayaquil"
+        className="edu-logo-img"
+      />
     </div>
   );
 }
