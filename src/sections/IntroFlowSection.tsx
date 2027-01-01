@@ -8,6 +8,8 @@ import type { Locale } from '../types/portfolio';
 
 interface IntroFlowSectionProps {
   locale: Locale;
+  audioPlaying: boolean;
+  onToggleAudio: () => void;
   onViewProjects: () => void;
 }
 
@@ -20,7 +22,12 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-export function IntroFlowSection({ locale, onViewProjects }: IntroFlowSectionProps) {
+export function IntroFlowSection({
+  locale,
+  audioPlaying,
+  onToggleAudio,
+  onViewProjects,
+}: IntroFlowSectionProps) {
   const heroCopy = UI_COPY[locale].hero;
   const aboutCopy = UI_COPY[locale].about;
 
@@ -113,7 +120,16 @@ export function IntroFlowSection({ locale, onViewProjects }: IntroFlowSectionPro
 
         {/* Single Persistent Full-Viewport WebGL 3D Canvas */}
         <div className="intro-canvas-layer">
-          <ThreeStage variant="intro" scrollProgressRef={progressRef} />
+          <ThreeStage
+            variant="intro"
+            scrollProgressRef={progressRef}
+            audioPlaying={audioPlaying}
+            onInteractiveClick={(target) => {
+              if (target === 'speaker') {
+                onToggleAudio();
+              }
+            }}
+          />
         </div>
 
         {/* Hero Copy Layer (Left Column over Full-Screen 3D Canvas) */}

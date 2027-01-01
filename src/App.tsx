@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ambientAudio } from './audio/ambientAudio';
 import { CustomCursor } from './components/CustomCursor';
 import { Header, type NavSectionId } from './components/Header';
 import { PROJECTS } from './data/portfolio';
@@ -42,7 +43,14 @@ export function App() {
   });
   const [projectSlug, setProjectSlug] = useState<string | null>(() => getSlugFromLocation());
   const [activeSection, setActiveSection] = useState<NavSectionId | null>(null);
+  const [audioPlaying, setAudioPlaying] = useState<boolean>(() => ambientAudio.isPlaying());
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => ambientAudio.subscribe(setAudioPlaying), []);
+
+  const handleToggleAudio = useCallback(() => {
+    ambientAudio.toggle();
+  }, []);
 
   const activeProject = useMemo(
     () => (projectSlug ? PROJECTS.find((p) => p.slug === projectSlug) ?? null : null),
@@ -221,6 +229,8 @@ export function App() {
       <Header
         locale={locale}
         onToggleLocale={handleToggleLocale}
+        audioPlaying={audioPlaying}
+        onToggleAudio={handleToggleAudio}
         activeSection={activeSection}
         onNavigateSection={handleNavigateSection}
         onScrollTop={handleScrollTop}
@@ -239,6 +249,8 @@ export function App() {
         <main>
           <IntroFlowSection
             locale={locale}
+            audioPlaying={audioPlaying}
+            onToggleAudio={handleToggleAudio}
             onViewProjects={() => handleNavigateSection('projects')}
           />
           <SkillsSection locale={locale} />

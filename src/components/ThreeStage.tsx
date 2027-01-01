@@ -9,12 +9,29 @@ import { createUnifiedIntroScene } from '../three/UnifiedIntroScene';
 interface ThreeStageProps {
   variant: 'intro' | 'hero' | 'hologram' | 'contact';
   scrollProgressRef?: React.RefObject<number>;
+  audioPlaying?: boolean;
+  onInteractiveClick?: (target: string) => void;
   className?: string;
 }
 
-export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStageProps) {
+export function ThreeStage({
+  variant,
+  scrollProgressRef,
+  audioPlaying = false,
+  onInteractiveClick,
+  className,
+}: ThreeStageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const controllerRef = useRef<SceneController | null>(null);
+  const onClickRef = useRef(onInteractiveClick);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
+
+  onClickRef.current = onInteractiveClick;
+
+  useEffect(() => {
+    controllerRef.current?.setAudioPlaying?.(audioPlaying);
+  }, [audioPlaying]);
 
   useEffect(() => {
     const container = hostRef.current;
@@ -59,6 +76,8 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     } else {
       controller = createContactDeliveryScene(renderer, envMap);
     }
+    controllerRef.current = controller;
+    controller.setAudioPlaying?.(audioPlaying);
 
     const handleResize = () => {
       const width = container.clientWidth || 1;
@@ -76,8 +95,29 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     const onPointerMove = (event: PointerEvent) => {
       pointerX = (event.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
       pointerY = (event.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+
+      if (controller.onPointerHover) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        const ndcX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+        const ndcY = -(((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1);
+        const hit = controller.onPointerHover(ndcX, ndcY);
+        setIsHoveringInteractive((prev) => (prev === hit ? prev : hit));
+      }
     };
+
+    const onCanvasClick = (event: MouseEvent) => {
+      if (!controller.onPointerClick) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ndcX = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+      const ndcY = -(((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1);
+      const hitTarget = controller.onPointerClick(ndcX, ndcY);
+      if (hitTarget) {
+        onClickRef.current?.(hitTarget);
+      }
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    renderer.domElement.addEventListener('click', onCanvasClick);
 
     let isVisible = true;
     const intersectionObserver = new IntersectionObserver(
@@ -103,8 +143,10 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     return () => {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('pointermove', onPointerMove);
+      renderer.domElement.removeEventListener('click', onCanvasClick);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      controllerRef.current = null;
       controller.dispose();
       envTarget.dispose();
       renderer.dispose();
@@ -112,10 +154,16 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
         container.removeChild(renderer.domElement);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant, scrollProgressRef]);
 
   return (
-    <div ref={hostRef} className={`three-stage-canvas-host ${className ?? ''}`} aria-hidden="true">
+    <div
+      ref={hostRef}
+      className={`three-stage-canvas-host ${className ?? ''}`}
+      data-interactive-3d={isHoveringInteractive ? 'true' : undefined}
+      style={{ cursor: isHoveringInteractive ? 'pointer' : undefined }}
+    >
       {webglFailed && (
         <div
           style={{

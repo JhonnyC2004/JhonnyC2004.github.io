@@ -6,6 +6,9 @@ export interface SceneController {
   render: (elapsed: number, pointerX: number, pointerY: number, scrollProgress: number) => void;
   resize: (width: number, height: number) => void;
   dispose: () => void;
+  setAudioPlaying?: (playing: boolean) => void;
+  onPointerHover?: (ndcX: number, ndcY: number) => boolean;
+  onPointerClick?: (ndcX: number, ndcY: number) => string | null;
 }
 
 function createCodeDisplayTexture(variant: 'primary' | 'secondary'): THREE.CanvasTexture {

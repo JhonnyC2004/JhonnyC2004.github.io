@@ -39,6 +39,8 @@ export const UI_COPY: Record<
       backToTop: string;
       openMenu: string;
       closeMenu: string;
+      enableMusic: string;
+      muteMusic: string;
     };
     hero: {
       eyebrow: string;
@@ -120,6 +122,8 @@ export const UI_COPY: Record<
       backToTop: 'Volver arriba',
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
+      enableMusic: 'Activar música de fondo',
+      muteMusic: 'Desactivar música de fondo',
     },
     hero: {
       eyebrow: 'Arquitectura de Software · Full-Stack & Cloud',
@@ -220,6 +224,8 @@ export const UI_COPY: Record<
       backToTop: 'Back to top',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
+      enableMusic: 'Enable background music',
+      muteMusic: 'Mute background music',
     },
     hero: {
       eyebrow: 'Software Architecture · Full-Stack & Cloud',

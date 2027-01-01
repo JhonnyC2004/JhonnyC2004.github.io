@@ -322,29 +322,76 @@ export function createUnifiedIntroScene(
     steamRings.push(r);
   }
 
-  // Yellow speaker + notes
+  // Interactive yellow desk speaker + sculpted 3D musical notes + hit area
   const speaker = new THREE.Group();
-  speaker.position.set(1.06, 1.07, 0.12);
+  speaker.position.set(1.06, 1.07, 0.14);
   speaker.rotation.y = -0.35;
   deskGroup.add(speaker);
 
-  const speakerBox = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.3, 0.2, 4, 0.035), yellowMat);
-  speakerBox.position.y = 0.15;
+  const speakerMat = yellowMat.clone();
+  const speakerBox = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.33, 0.22, 4, 0.04), speakerMat);
+  speakerBox.position.y = 0.165;
   speakerBox.castShadow = true;
   speaker.add(speakerBox);
 
-  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 20), darkSlate);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.072, 0.032, 24), darkSlate);
   cone.rotation.x = Math.PI / 2;
-  cone.position.set(0, 0.16, 0.095);
+  cone.position.set(0, 0.175, 0.102);
   speaker.add(cone);
 
-  const notes: THREE.Mesh[] = [];
-  [0x38bdf8, 0xff8000].forEach((color, idx) => {
-    const note = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.042),
-      new THREE.MeshStandardMaterial({ color, roughness: 0.3 }),
-    );
-    note.position.set(0.04 + idx * 0.12, 0.42 + idx * 0.18, 0);
+  const coneCenter = new THREE.Mesh(new THREE.SphereGeometry(0.028, 14, 14), orangeMat);
+  coneCenter.scale.set(1, 1, 0.55);
+  coneCenter.position.set(0, 0.175, 0.115);
+  speaker.add(coneCenter);
+
+  const speakerLedMat = new THREE.MeshStandardMaterial({
+    color: 0x64748b,
+    emissive: 0x000000,
+    emissiveIntensity: 0,
+    roughness: 0.2,
+  });
+  const speakerLed = new THREE.Mesh(new THREE.SphereGeometry(0.015, 12, 12), speakerLedMat);
+  speakerLed.position.set(0.082, 0.28, 0.108);
+  speaker.add(speakerLed);
+
+  // Invisible generous hitbox for effortless clicking on the 3D speaker
+  const speakerHitbox = new THREE.Mesh(
+    new THREE.BoxGeometry(0.52, 0.56, 0.48),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }),
+  );
+  speakerHitbox.position.set(0, 0.22, 0.04);
+  speaker.add(speakerHitbox);
+
+  // Sculpted 3D musical eighth-notes (♪) that float upward when music is playing
+  const buildMusicNote = (color: number): THREE.Group => {
+    const ng = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({
+      color,
+      emissive: color,
+      emissiveIntensity: 0.25,
+      roughness: 0.25,
+    });
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 12), mat);
+    head.scale.set(1.2, 0.85, 0.7);
+    head.rotation.z = 0.3;
+    ng.add(head);
+
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.125, 8), mat);
+    stem.position.set(0.03, 0.062, 0);
+    ng.add(stem);
+
+    const flag = new THREE.Mesh(new THREE.CapsuleGeometry(0.009, 0.045, 6, 8), mat);
+    flag.position.set(0.052, 0.106, 0);
+    flag.rotation.z = -0.85;
+    ng.add(flag);
+    return ng;
+  };
+
+  const notes: THREE.Group[] = [];
+  [0x38bdf8, 0xff8000, 0x0d339e].forEach((color, idx) => {
+    const note = buildMusicNote(color);
+    note.position.set((idx - 1) * 0.09, 0.44 + idx * 0.14, 0.02);
+    note.scale.setScalar(0.001);
     speaker.add(note);
     notes.push(note);
   });
@@ -607,6 +654,21 @@ export function createUnifiedIntroScene(
   let smoothY = 0;
   let smoothProgress = 0;
   let viewportAspect = 1.6;
+  let audioPlaying = false;
+  let speakerHovered = false;
+  let speakerScaleSmooth = 1;
+  let notePowerSmooth = 0;
+
+  const raycaster = new THREE.Raycaster();
+  const pointerNdc = new THREE.Vector2();
+
+  const isHittingSpeaker = (ndcX: number, ndcY: number): boolean => {
+    if (!heroGroup.visible || smoothProgress > 0.24) return false;
+    pointerNdc.set(ndcX, ndcY);
+    raycaster.setFromCamera(pointerNdc, camera);
+    const hits = raycaster.intersectObject(speakerHitbox, false);
+    return hits.length > 0;
+  };
 
   // Color helpers for smooth light transitions
   const warmSky = new THREE.Color(0xfffaf2);
@@ -670,9 +732,38 @@ export function createUnifiedIntroScene(
           r.scale.set(sc, sc, 1);
         });
 
+        // Interactive 3D Speaker: hover lift, beat pulse at 76 BPM, LED & floating notes
+        const targetSpeakerScale = speakerHovered ? 1.13 : 1.0;
+        speakerScaleSmooth += (targetSpeakerScale - speakerScaleSmooth) * 0.14;
+        notePowerSmooth += ((audioPlaying ? 1 : 0) - notePowerSmooth) * 0.1;
+
+        const beatPhase = elapsed * (76 / 60) * Math.PI * 2;
+        const beatBump = audioPlaying ? Math.pow(Math.max(0, Math.sin(beatPhase)), 4) : 0;
+
+        speaker.scale.set(
+          speakerScaleSmooth * (1 + beatBump * 0.045),
+          speakerScaleSmooth * (1 + beatBump * 0.03),
+          speakerScaleSmooth * (1 + beatBump * 0.045),
+        );
+        cone.position.z = 0.102 + beatBump * 0.016;
+        coneCenter.position.z = 0.115 + beatBump * 0.02;
+
+        speakerMat.emissive.setHex(speakerHovered ? 0xff8000 : 0x000000);
+        speakerMat.emissiveIntensity = speakerHovered ? 0.18 : 0;
+
+        speakerLedMat.color.setHex(audioPlaying ? 0x34d399 : 0x64748b);
+        speakerLedMat.emissive.setHex(audioPlaying ? 0x10b981 : 0x000000);
+        speakerLedMat.emissiveIntensity = audioPlaying ? 1.4 : 0;
+
         notes.forEach((n, idx) => {
-          n.position.y = 0.42 + idx * 0.16 + Math.sin(elapsed * 2.4 + idx * 1.4) * 0.06;
-          n.rotation.y = elapsed * 1.5;
+          const cycle = (elapsed * 0.42 + idx * 0.33) % 1;
+          n.position.y = 0.42 + cycle * 0.56;
+          n.position.x = (idx - 1) * 0.09 + Math.sin(elapsed * 2.4 + idx * 1.6) * 0.05;
+          n.rotation.y = Math.sin(elapsed * 1.8 + idx) * 0.6;
+          const envelope = Math.sin(cycle * Math.PI);
+          const sc = Math.max(0.0001, notePowerSmooth * envelope * 1.05);
+          n.scale.setScalar(sc);
+          n.visible = notePowerSmooth > 0.02;
         });
       }
 
@@ -750,6 +841,16 @@ export function createUnifiedIntroScene(
       viewportAspect = width / Math.max(height, 1);
       camera.aspect = viewportAspect;
       camera.updateProjectionMatrix();
+    },
+    setAudioPlaying(playing) {
+      audioPlaying = playing;
+    },
+    onPointerHover(ndcX, ndcY) {
+      speakerHovered = isHittingSpeaker(ndcX, ndcY);
+      return speakerHovered;
+    },
+    onPointerClick(ndcX, ndcY) {
+      return isHittingSpeaker(ndcX, ndcY) ? 'speaker' : null;
     },
     dispose() {
       disposables.forEach((d) => d.dispose());

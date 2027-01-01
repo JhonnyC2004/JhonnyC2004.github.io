@@ -31,7 +31,9 @@ export function CustomCursor() {
       }
 
       const target = e.target as HTMLElement | null;
-      const interactive = Boolean(target?.closest('a, button, input, select, textarea'));
+      const interactive = Boolean(
+        target?.closest('a, button, input, select, textarea, [data-interactive-3d="true"]'),
+      );
       if (interactive !== hovering) {
         hovering = interactive;
         ring.classList.toggle('is-hovering', hovering);
