@@ -1056,9 +1056,20 @@ button {
 }
 
 .exp-brand-badge--ms {
-  width: 48px;
-  height: 48px;
-  padding: 3px;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+}
+
+.exp-brand-badge--clickable {
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.exp-brand-badge--clickable:hover {
+  transform: scale(1.08);
+  border-color: var(--accent-orange);
+  box-shadow: 0 10px 22px rgba(255, 128, 0, 0.2);
 }
 
 .exp-action-pill {
@@ -1082,6 +1093,20 @@ button {
   border-color: var(--accent-orange);
   color: var(--accent-orange);
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+}
+
+.exp-action-pill--featured {
+  background: linear-gradient(135deg, #002070 0%, #0d339e 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(13, 51, 158, 0.22);
+}
+
+.exp-action-pill--featured:hover {
+  background: var(--accent-orange);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(255, 128, 0, 0.3);
 }
 
 .status-pill-orange {
@@ -1200,6 +1225,165 @@ button {
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+.edu-logo-badge--school {
+  width: 96px;
+  height: 96px;
+  padding: 6px;
+}
+
+/* Microsoft Featured Spotlight Card & Lightbox Modal */
+.ms-spotlight-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #002070 0%, #0a36a8 62%, #1347c9 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(0, 32, 112, 0.22);
+  border: 1px solid rgba(0, 184, 255, 0.35);
+}
+
+.ms-spotlight-badge-btn {
+  width: 104px;
+  height: 104px;
+  padding: 6px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-spotlight-badge-btn:hover {
+  transform: scale(1.07) rotate(-2deg);
+}
+
+.ms-spotlight-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ms-spotlight-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ms-spotlight-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7dd3fc;
+}
+
+.ms-spotlight-date {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ms-spotlight-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ms-spotlight-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 580px;
+}
+
+.credential-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(0, 18, 62, 0.76);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.credential-modal-card {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 36px 32px 30px;
+  border-radius: 30px;
+  background: #ffffff;
+  color: var(--ink-primary);
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(0, 12, 42, 0.45);
+}
+
+.credential-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(30, 32, 34, 0.12);
+  background: #faf5eb;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.credential-modal-close:hover {
+  background: var(--accent-orange);
+  color: #ffffff;
+  border-color: var(--accent-orange);
+}
+
+.credential-modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-royal);
+}
+
+.credential-modal-img {
+  width: min(340px, 78vw);
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 18px 34px rgba(0, 32, 112, 0.18));
+}
+
+.credential-modal-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+.credential-modal-meta {
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
 }
 
 /* Certificates Showcase */
@@ -2146,6 +2330,12 @@ button {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+
+  .ms-spotlight-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 20px;
   }
 
   .timeline-card {

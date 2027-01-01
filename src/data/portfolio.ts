@@ -82,6 +82,9 @@ export const UI_COPY: Record<
       filterCloud: string;
       filterDev: string;
       viewPdf: string;
+      viewCredential: string;
+      featuredCredentialLabel: string;
+      openFullImage: string;
       verifiedBadge: string;
       showAllCerts: string;
       showLessCerts: string;
@@ -190,6 +193,9 @@ export const UI_COPY: Record<
       filterCloud: 'Cloud & DevOps',
       filterDev: 'Desarrollo & Git',
       viewPdf: 'Ver PDF',
+      viewCredential: 'Ver credencial',
+      featuredCredentialLabel: 'CREDENCIAL DESTACADA · MICROSOFT',
+      openFullImage: 'Abrir imagen completa',
       verifiedBadge: 'Acreditado',
       showAllCerts: 'Ver los 27 certificados',
       showLessCerts: 'Mostrar destacados',
@@ -305,6 +311,9 @@ export const UI_COPY: Record<
       filterCloud: 'Cloud & DevOps',
       filterDev: 'Development & Git',
       viewPdf: 'View PDF',
+      viewCredential: 'View credential',
+      featuredCredentialLabel: 'FEATURED CREDENTIAL · MICROSOFT',
+      openFullImage: 'Open full image',
       verifiedBadge: 'Verified',
       showAllCerts: 'Show all 27 certificates',
       showLessCerts: 'Show highlights',
@@ -624,6 +633,17 @@ export const EDUCATION: EducationItem[] = [
 
 export const CERTIFICATES: CertificateItem[] = [
   {
+    id: 'ai-skills-fest-2026',
+    title: {
+      es: 'Microsoft AI Skills Fest 2026',
+      en: 'Microsoft AI Skills Fest 2026',
+    },
+    issuer: 'Microsoft',
+    date: { es: 'Oct 2026', en: 'Oct 2026' },
+    category: 'ai',
+    pdfUrl: './images/ai-skills-fest-2026.png',
+  },
+  {
     id: 'agentes-ia-mouredev',
     title: {
       es: 'Desarrollo con IA: Programa con Agentes',
@@ -903,17 +923,6 @@ export const CERTIFICATES: CertificateItem[] = [
     date: { es: 'Nov 2026', en: 'Nov 2026' },
     category: 'dev',
     pdfUrl: './certificates/curso-git.pdf',
-  },
-  {
-    id: 'ai-skills-fest-2026',
-    title: {
-      es: 'Microsoft AI Skills Fest 2026',
-      en: 'Microsoft AI Skills Fest 2026',
-    },
-    issuer: 'Microsoft',
-    date: { es: 'Oct 2026', en: 'Oct 2026' },
-    category: 'ai',
-    pdfUrl: './images/ai-skills-fest-2026.png',
   },
   {
     id: 'intro-prog-ft',
