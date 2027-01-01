@@ -907,6 +907,7 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: 'Microsoft',
     date: { es: 'Oct 2026', en: 'Oct 2026' },
     category: 'ai',
+    pdfUrl: './images/ai-skills-fest-2026.png',
   },
   {
     id: 'intro-prog-ft',

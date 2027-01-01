@@ -89,8 +89,12 @@ export function JourneySection({ locale }: JourneySectionProps) {
               <div className="timeline-card-top">
                 <div className="timeline-org-wrap">
                   {exp.logo === 'microsoft' && (
-                    <span className="exp-brand-badge" title="Microsoft">
-                      <MicrosoftLogo size={24} />
+                    <span className="exp-brand-badge exp-brand-badge--ms" title="Microsoft AI Skills Fest 2026">
+                      <img
+                        src="./images/ai-skills-fest-2026.png"
+                        alt="Microsoft AI Skills Fest 2026"
+                        className="edu-logo-img"
+                      />
                     </span>
                   )}
                   {exp.logo === 'ug' && (
@@ -220,7 +224,16 @@ export function JourneySection({ locale }: JourneySectionProps) {
                     <span className="cert-date">{cert.date[locale]}</span>
                   </div>
 
-                  <h4 className="cert-title">{cert.title[locale]}</h4>
+                  <div className="cert-card-head-row">
+                    {cert.id === 'ai-skills-fest-2026' && (
+                      <img
+                        src="./images/ai-skills-fest-2026.png"
+                        alt="Microsoft AI Skills Fest 2026"
+                        className="cert-mini-badge"
+                      />
+                    )}
+                    <h4 className="cert-title">{cert.title[locale]}</h4>
+                  </div>
 
                   <div className="cert-card-bottom">
                     <span className="cert-issuer">
@@ -234,7 +247,13 @@ export function JourneySection({ locale }: JourneySectionProps) {
                         rel="noreferrer"
                         className="cert-pdf-link"
                       >
-                        <span>{copy.viewPdf}</span>
+                        <span>
+                          {cert.pdfUrl.endsWith('.png')
+                            ? locale === 'es'
+                              ? 'Ver insignia'
+                              : 'View badge'
+                            : copy.viewPdf}
+                        </span>
                         <ExternalLink size={13} />
                       </a>
                     ) : (
