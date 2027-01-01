@@ -16,6 +16,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
   const [reason, setReason] = useState('job');
   const [message, setMessage] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
+  const [statusTone, setStatusTone] = useState<'success' | 'info' | 'error'>('success');
   const [sending, setSending] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -25,45 +26,52 @@ export function ContactSection({ locale }: ContactSectionProps) {
     const reasonLabel =
       copy.reasonOptions.find((item) => item.value === reason)?.label ?? reason;
 
-    if (PROFILE.formEndpoint) {
-      setSending(true);
-      setStatusMessage('');
-      try {
-        const res = await fetch(PROFILE.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            motivo: reasonLabel,
-            message: message.trim(),
-            _subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
-            _template: 'table',
-            _captcha: 'false',
-          }),
-        });
-        const data = (await res.json().catch(() => null)) as { success?: string | boolean } | null;
-        if (res.ok && (!data || data.success === true || data.success === 'true')) {
-          setStatusMessage(copy.sentSuccess);
-          setName('');
-          setEmail('');
-          setMessage('');
-          setSending(false);
-          return;
-        }
-      } catch {
-        // Fallback to mailto below if offline/blocked
-      } finally {
-        setSending(false);
-      }
-    }
+    setSending(true);
+    setStatusMessage('');
 
-    const subject = encodeURIComponent(`[Portfolio] ${reasonLabel} — ${name}`);
-    const body = encodeURIComponent(
-      `Nombre: ${name}\nEmail: ${email}\nMotivo: ${reasonLabel}\n\n${message}`,
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setStatusMessage(copy.mailtoOpened);
+    try {
+      const res = await fetch(PROFILE.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          motivo: reasonLabel,
+          message: message.trim(),
+          _subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+          _url: window.location.origin,
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        success?: string | boolean;
+        message?: string;
+      } | null;
+
+      const isSuccess = res.ok && (data?.success === true || data?.success === 'true');
+      const rawMsg = (data?.message ?? '').toLowerCase();
+
+      if (isSuccess) {
+        setStatusTone('success');
+        setStatusMessage(copy.sentSuccess);
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else if (rawMsg.includes('activat')) {
+        setStatusTone('info');
+        setStatusMessage(copy.activationNotice);
+      } else {
+        setStatusTone('error');
+        setStatusMessage(data?.message ? `${copy.sendError} (${data.message})` : copy.sendError);
+      }
+    } catch {
+      setStatusTone('error');
+      setStatusMessage(copy.sendError);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -197,7 +205,11 @@ export function ContactSection({ locale }: ContactSectionProps) {
                 </a>
               </div>
 
-              {statusMessage && <p className="contact-feedback">{statusMessage}</p>}
+              {statusMessage && (
+                <p className={`contact-feedback contact-feedback--${statusTone}`} role="status">
+                  {statusMessage}
+                </p>
+              )}
             </form>
           </div>
 

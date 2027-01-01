@@ -119,7 +119,8 @@ export const UI_COPY: Record<
       sendingButton: string;
       directEmailButton: string;
       sentSuccess: string;
-      mailtoOpened: string;
+      activationNotice: string;
+      sendError: string;
     };
     footer: {
       quote: string;
@@ -236,8 +237,10 @@ export const UI_COPY: Record<
       sendButton: 'ENVIAR MENSAJE',
       sendingButton: 'ENVIANDO...',
       directEmailButton: 'WHATSAPP',
-      sentSuccess: 'Mensaje enviado correctamente. Te responderé muy pronto.',
-      mailtoOpened: 'Abrí tu cliente de correo con el mensaje listo para enviar.',
+      sentSuccess: 'Mensaje enviado correctamente. Llegará directo a mi correo y te responderé muy pronto.',
+      activationNotice:
+        'Primer envío detectado: revisa jhonnyc2004@outlook.com (o Spam) y haz clic en «Activate Form» para activar los envíos automáticos.',
+      sendError: 'No se pudo enviar en este momento. Intenta de nuevo en unos segundos o escríbeme por WhatsApp.',
     },
     footer: {
       quote: '«El café no resuelve bugs, pero los hace negociables.»',
@@ -353,8 +356,10 @@ export const UI_COPY: Record<
       sendButton: 'SEND MESSAGE',
       sendingButton: 'SENDING...',
       directEmailButton: 'WHATSAPP',
-      sentSuccess: 'Message sent successfully. I will get back to you soon.',
-      mailtoOpened: 'Opened your mail client with your message ready to send.',
+      sentSuccess: 'Message sent successfully. It went straight to my inbox and I will reply soon.',
+      activationNotice:
+        'First submission detected: check jhonnyc2004@outlook.com (or Spam) and click “Activate Form” to activate automatic delivery.',
+      sendError: 'Could not send right now. Please try again in a moment or reach out via WhatsApp.',
     },
     footer: {
       quote: '“Coffee does not fix bugs, but it makes them negotiable.”',
