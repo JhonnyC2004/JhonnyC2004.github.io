@@ -34,13 +34,6 @@ export function Footer({ locale, onToggleLocale, onScrollTop }: FooterProps) {
         </div>
 
         <div className="footer-credits">
-          <p style={{ margin: 0 }}>
-            {copy.inspirationPrefix}{' '}
-            <a href="https://david-hckh.com/" target="_blank" rel="noreferrer">
-              David Heckhoff
-            </a>
-            . {copy.adaptationText}
-          </p>
           <p className="footer-quote" style={{ margin: 0 }}>
             {copy.quote}
           </p>

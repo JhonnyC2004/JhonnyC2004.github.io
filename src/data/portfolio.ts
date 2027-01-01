@@ -121,8 +121,6 @@ export const UI_COPY: Record<
       mailtoOpened: string;
     };
     footer: {
-      inspirationPrefix: string;
-      adaptationText: string;
       quote: string;
       copyright: string;
     };
@@ -240,8 +238,6 @@ export const UI_COPY: Record<
       mailtoOpened: 'Abrí tu cliente de correo con el mensaje listo para enviar.',
     },
     footer: {
-      inspirationPrefix: 'Concepto visual inspirado en',
-      adaptationText: 'Diseño, arquitectura, escenas 3D procedurales y contenido por Jhonny Coello.',
       quote: '«El café no resuelve bugs, pero los hace negociables.»',
       copyright: '© 2026 Jhonny Coello · Guayaquil, Ecuador',
     },
@@ -358,8 +354,6 @@ export const UI_COPY: Record<
       mailtoOpened: 'Opened your mail client with your message ready to send.',
     },
     footer: {
-      inspirationPrefix: 'Visual concept inspired by',
-      adaptationText: 'Design, architecture, procedural 3D scenes, and content by Jhonny Coello.',
       quote: '“Coffee does not fix bugs, but it makes them negotiable.”',
       copyright: '© 2026 Jhonny Coello · Guayaquil, Ecuador',
     },
