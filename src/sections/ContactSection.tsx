@@ -22,15 +22,28 @@ export function ContactSection({ locale }: ContactSectionProps) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    if (PROFILE.formspreeAction) {
+    const reasonLabel =
+      copy.reasonOptions.find((item) => item.value === reason)?.label ?? reason;
+
+    if (PROFILE.formEndpoint) {
       setSending(true);
+      setStatusMessage('');
       try {
-        const res = await fetch(PROFILE.formspreeAction, {
+        const res = await fetch(PROFILE.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, reason, message }),
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            motivo: reasonLabel,
+            message: message.trim(),
+            _subject: `[Portfolio] ${reasonLabel} — ${name.trim()}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
         });
-        if (res.ok) {
+        const data = (await res.json().catch(() => null)) as { success?: string | boolean } | null;
+        if (res.ok && (!data || data.success === true || data.success === 'true')) {
           setStatusMessage(copy.sentSuccess);
           setName('');
           setEmail('');
@@ -39,14 +52,12 @@ export function ContactSection({ locale }: ContactSectionProps) {
           return;
         }
       } catch {
-        // Fallback to mailto below
+        // Fallback to mailto below if offline/blocked
       } finally {
         setSending(false);
       }
     }
 
-    const reasonLabel =
-      copy.reasonOptions.find((item) => item.value === reason)?.label ?? reason;
     const subject = encodeURIComponent(`[Portfolio] ${reasonLabel} — ${name}`);
     const body = encodeURIComponent(
       `Nombre: ${name}\nEmail: ${email}\nMotivo: ${reasonLabel}\n\n${message}`,
@@ -172,7 +183,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
               <div className="contact-form-actions">
                 <button type="submit" className="pill-btn pill-btn--orange" disabled={sending}>
                   <Send size={14} />
-                  <span>{copy.sendButton}</span>
+                  <span>{sending ? copy.sendingButton : copy.sendButton}</span>
                 </button>
 
                 <a

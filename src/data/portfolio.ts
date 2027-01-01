@@ -17,8 +17,8 @@ export const PROFILE = {
   email: 'jhonnyc2004@outlook.com',
   githubUrl: 'https://github.com/JhonnyC2004',
   linkedinUrl: 'https://www.linkedin.com/in/jhonny-coello',
-  // Reemplaza por tu enlace real de Formspree (ej. https://formspree.io/f/tu_id)
-  formspreeAction: '',
+  // Endpoint AJAX de FormSubmit directo a tu correo (sin registro; requiere confirmar 1 correo de activación en el primer envío)
+  formEndpoint: 'https://formsubmit.co/ajax/jhonnyc2004@outlook.com',
   whatsappUrl:
     'https://wa.me/593967533006?text=Hola%20Jhonny%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo.',
   // CV PDFs reales en español e inglés (cambia automáticamente según el idioma activo)
@@ -116,6 +116,7 @@ export const UI_COPY: Record<
       formMessage: string;
       formMessagePlaceholder: string;
       sendButton: string;
+      sendingButton: string;
       directEmailButton: string;
       sentSuccess: string;
       mailtoOpened: string;
@@ -233,6 +234,7 @@ export const UI_COPY: Record<
       formMessage: 'MENSAJE',
       formMessagePlaceholder: 'Cuéntame brevemente qué tienes en mente...',
       sendButton: 'ENVIAR MENSAJE',
+      sendingButton: 'ENVIANDO...',
       directEmailButton: 'WHATSAPP',
       sentSuccess: 'Mensaje enviado correctamente. Te responderé muy pronto.',
       mailtoOpened: 'Abrí tu cliente de correo con el mensaje listo para enviar.',
@@ -349,6 +351,7 @@ export const UI_COPY: Record<
       formMessage: 'MESSAGE',
       formMessagePlaceholder: 'Tell me briefly what you have in mind...',
       sendButton: 'SEND MESSAGE',
+      sendingButton: 'SENDING...',
       directEmailButton: 'WHATSAPP',
       sentSuccess: 'Message sent successfully. I will get back to you soon.',
       mailtoOpened: 'Opened your mail client with your message ready to send.',
