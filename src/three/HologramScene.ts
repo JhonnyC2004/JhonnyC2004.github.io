@@ -2,23 +2,30 @@ import * as THREE from 'three';
 import { buildAvatar } from './avatarBuilder';
 import type { SceneController } from './HeroWorkstationScene';
 
-export function createHologramScene(renderer: THREE.WebGLRenderer): SceneController {
+export function createHologramScene(
+  renderer: THREE.WebGLRenderer,
+  envMap?: THREE.Texture,
+): SceneController {
   renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
+  if (envMap) {
+    scene.environment = envMap;
+    scene.environmentIntensity = 0.52;
+  }
 
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-  camera.position.set(0, 1.65, 5.2);
-  camera.lookAt(0, 1.15, 0);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 45);
+  camera.position.set(0, 1.68, 5.25);
+  camera.lookAt(0, 1.18, 0);
 
-  const hemi = new THREE.HemisphereLight(0x8fd8ff, 0x031854, 1.15);
+  const hemi = new THREE.HemisphereLight(0x8fd8ff, 0x031854, 1.1);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xeef6ff, 1.35);
-  keyLight.position.set(3.2, 5.5, 4.5);
+  const keyLight = new THREE.DirectionalLight(0xeef6ff, 1.4);
+  keyLight.position.set(3.2, 5.6, 4.5);
   scene.add(keyLight);
 
-  const cyanRim = new THREE.PointLight(0x00b8ff, 3.2, 9);
+  const cyanRim = new THREE.PointLight(0x00b8ff, 3.4, 9.5);
   cyanRim.position.set(0, 0.35, 1.2);
   scene.add(cyanRim);
 
@@ -37,19 +44,19 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
   scene.add(pedestalGroup);
 
   const baseDisc = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.12, 1.22, 0.1, 48),
+    new THREE.CylinderGeometry(1.14, 1.24, 0.1, 48),
     new THREE.MeshStandardMaterial({
       color: 0x052882,
       emissive: 0x003399,
       emissiveIntensity: 0.65,
-      roughness: 0.3,
+      roughness: 0.28,
     }),
   );
   baseDisc.position.y = 0.04;
   pedestalGroup.add(baseDisc);
 
   const outerRing = new THREE.Mesh(
-    new THREE.TorusGeometry(1.16, 0.028, 12, 64),
+    new THREE.TorusGeometry(1.18, 0.028, 12, 64),
     new THREE.MeshBasicMaterial({ color: 0x00d4ff }),
   );
   outerRing.rotation.x = Math.PI / 2;
@@ -65,8 +72,8 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
   pedestalGroup.add(innerRing);
 
   // Clipping planes driven by scroll progress
-  const solidClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); // keeps y >= scanY
-  const holoClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0); // keeps y <= scanY
+  const solidClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const holoClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
 
   const avatarRig = new THREE.Group();
   avatarRig.position.y = 0.12;
@@ -75,7 +82,7 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
   const solidAvatar = buildAvatar('standing', (baseColor) => {
     return new THREE.MeshStandardMaterial({
       color: baseColor,
-      roughness: 0.52,
+      roughness: 0.48,
       metalness: 0.06,
       clippingPlanes: [solidClipPlane],
     });
@@ -87,7 +94,7 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
     emissive: 0x00b8ff,
     emissiveIntensity: 0.85,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.32,
     roughness: 0.2,
     clippingPlanes: [holoClipPlane],
   });
@@ -110,14 +117,14 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
   scene.add(scanRingGroup);
 
   const scanRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.76, 0.02, 12, 56),
+    new THREE.TorusGeometry(0.78, 0.02, 12, 56),
     new THREE.MeshBasicMaterial({ color: 0x7dd3fc }),
   );
   scanRing.rotation.x = Math.PI / 2;
   scanRingGroup.add(scanRing);
 
   const scanGlowDisc = new THREE.Mesh(
-    new THREE.CircleGeometry(0.75, 42),
+    new THREE.CircleGeometry(0.76, 42),
     new THREE.MeshBasicMaterial({
       color: 0x00b8ff,
       transparent: true,
@@ -160,8 +167,7 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
       smoothScan += (targetScan - smoothScan) * 0.1;
       smoothX += (pointerX - smoothX) * 0.07;
 
-      // Sweep scan Y from pedestal (0.12) to above head (2.52)
-      const scanY = 0.12 + smoothScan * 2.4;
+      const scanY = 0.12 + smoothScan * 2.48;
       solidClipPlane.constant = -scanY;
       holoClipPlane.constant = scanY;
 
@@ -169,9 +175,7 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
       const ringPulse = 1 + Math.sin(elapsed * 5) * 0.025;
       scanRingGroup.scale.set(ringPulse, 1, ringPulse);
 
-      // Gentle turntable rotation + pointer tracking
-      const rotY = Math.sin(elapsed * 0.45) * 0.25 + smoothX * 0.42;
-      avatarRig.rotation.y = rotY;
+      avatarRig.rotation.y = Math.sin(elapsed * 0.45) * 0.25 + smoothX * 0.42;
       avatarRig.position.y = 0.12 + Math.sin(elapsed * 1.8) * 0.03;
 
       const headYaw = smoothX * 0.22;
@@ -179,7 +183,6 @@ export function createHologramScene(renderer: THREE.WebGLRenderer): SceneControl
       holoAvatarFill.headGroup.rotation.y = headYaw;
       holoAvatarWire.headGroup.rotation.y = headYaw;
 
-      // Animate floating particles upward
       const posAttr = particleGeo.getAttribute('position') as THREE.BufferAttribute;
       for (let i = 0; i < particleCount; i++) {
         let y = posAttr.getY(i) + 0.004;

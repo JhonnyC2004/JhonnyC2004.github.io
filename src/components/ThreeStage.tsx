@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { createContactDeliveryScene } from '../three/ContactDeliveryScene';
 import { createHeroWorkstationScene, type SceneController } from '../three/HeroWorkstationScene';
 import { createHologramScene } from '../three/HologramScene';
@@ -33,19 +34,27 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    // Soft studio PBR environment for crisp ceramic, metal, and glass highlights
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
+    const envMap = envTarget.texture;
+    roomEnv.dispose();
+    pmrem.dispose();
 
     container.appendChild(renderer.domElement);
 
     let controller: SceneController;
     if (variant === 'hero') {
-      controller = createHeroWorkstationScene(renderer);
+      controller = createHeroWorkstationScene(renderer, envMap);
     } else if (variant === 'hologram') {
-      controller = createHologramScene(renderer);
+      controller = createHologramScene(renderer, envMap);
     } else {
-      controller = createContactDeliveryScene(renderer);
+      controller = createContactDeliveryScene(renderer, envMap);
     }
 
     const handleResize = () => {
@@ -94,6 +103,7 @@ export function ThreeStage({ variant, scrollProgressRef, className }: ThreeStage
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       controller.dispose();
+      envTarget.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
