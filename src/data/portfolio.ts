@@ -245,7 +245,8 @@ export const UI_COPY: Record<
       sendError: 'No se pudo enviar en este momento. Intenta de nuevo en unos segundos o escríbeme por WhatsApp.',
     },
     footer: {
-      quote: '«El café no resuelve bugs, pero los hace negociables.»',
+      quote:
+        '«Soy el relojero que ha inventado el mecanismo, porque invierto mi tiempo en que aprendan a medirlo.» — JC',
       copyright: '© 2026 Jhonny Coello · Guayaquil, Ecuador',
     },
   },
@@ -364,7 +365,8 @@ export const UI_COPY: Record<
       sendError: 'Could not send right now. Please try again in a moment or reach out via WhatsApp.',
     },
     footer: {
-      quote: '“Coffee does not fix bugs, but it makes them negotiable.”',
+      quote:
+        '“I am the watchmaker who invented the mechanism, because I invest my time in teaching them how to measure it.” — JC',
       copyright: '© 2026 Jhonny Coello · Guayaquil, Ecuador',
     },
   },
