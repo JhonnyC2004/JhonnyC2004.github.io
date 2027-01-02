@@ -91,11 +91,18 @@ export function Header({
               aria-label={copy.backToTop}
               title={PROFILE.fullName}
             >
-              <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <rect x="4" y="4" width="25" height="25" rx="7" fill="#0D339E" />
-                <rect x="35" y="4" width="25" height="25" rx="7" fill="#FF8000" />
-                <rect x="4" y="35" width="25" height="25" rx="7" fill="#00B8FF" />
-                <rect x="35" y="35" width="25" height="25" rx="7" fill="#0D339E" fillOpacity="0.45" />
+              <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect width="64" height="64" rx="16" fill="#1C1917" />
+                <rect x="8" y="8" width="21.5" height="21.5" rx="6" fill="#FAF5EB" />
+                <path d="M16 11.4v2.1M20 11.4v2.1" stroke="#FF8000" strokeWidth="1.7" strokeLinecap="round" />
+                <path d="M12.5 16h10.2v5.4a4.2 4.2 0 0 1-4.2 4.2h-1.8a4.2 4.2 0 0 1-4.2-4.2V16Z" fill="#1C1917" />
+                <path d="M22.7 17.4h1.6a2.1 2.1 0 1 1 0 4.2h-1.6" stroke="#1C1917" strokeWidth="1.9" strokeLinecap="round" />
+                <path d="M53.5 13.8A9.8 9.8 0 1 0 53.5 23.7" stroke="#FF8000" strokeWidth="6.4" strokeLinecap="round" />
+                <path d="M8.5 45.5a10.2 10.2 0 0 0 20.4 0V35.2h-6.6v10.3a3.6 3.6 0 0 1-7.2 0H8.5Z" fill="#38BDF8" />
+                <rect x="34.5" y="34.5" width="21.5" height="21.5" rx="6" fill="#57534E" />
+                <path d="M41.3 41.8 37.8 45.25l3.5 3.45" stroke="#FAF5EB" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M49.2 41.8 52.7 45.25l-3.5 3.45" stroke="#FAF5EB" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M46.6 40.6 43.9 49.9" stroke="#FF8000" strokeWidth="2.1" strokeLinecap="round" />
               </svg>
             </button>
           )}
