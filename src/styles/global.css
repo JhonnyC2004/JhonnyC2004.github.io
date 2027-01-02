@@ -101,15 +101,14 @@ button {
 .brand-mark-btn {
   width: 44px;
   height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: 12px;
-  background: transparent;
-  overflow: hidden;
+  padding: 5px;
+  border: 1px solid rgba(245, 245, 244, 0.14);
+  border-radius: 14px;
+  background: #1c1917;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 
